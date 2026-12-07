@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en-GB" data-season="everyday">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Birkacre home (preview)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Open+Sans:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/shell.css">
+  <link rel="stylesheet" href="../assets/product-card.css">
+  <link rel="stylesheet" href="../assets/sections.css">
+  <link rel="stylesheet" href="../assets/motion.css">
+  <style>
+    /* Preview-only: toolbar to switch season */
+    .preview-bar { position: fixed; right: 12px; bottom: 12px; z-index: 60; display: flex; align-items: center; gap: 12px; padding: 8px 10px; background: #fff; color: var(--c-forest); border: 1px solid var(--c-taupe); font-size: 14px; }
+    .preview-bar a { font-weight: 600; }
+  </style>
+  <script>
+    /* Preview-only: in Shopify these come from layout/theme.liquid */
+    window.theme = {
+      routes: { cart: '#', cartAdd: '/preview-no-cart', cartChange: '/preview-no-cart' },
+      strings: { cartUpdated: 'Basket updated', cartAdded: 'Added to your basket', cartError: 'Preview only – the basket needs Shopify to update.', days: 'd', hours: 'h', minutes: 'm', endsIn: 'Ends in' }
+    };
+  </script>
+  <script src="../assets/global.js" defer></script>
+  <script src="../assets/header.js" defer></script>
+  <script src="../assets/predictive-search.js" defer></script>
+  <script src="../assets/cart.js" defer></script>
+  <script src="../assets/components.js" defer></script>
+  <script src="../assets/motion.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#MainContent">Skip to content</a>
+
+<!-- ===== Header group ===== -->
+<div class="shopify-section">
+  <announcement-bar class="announcement" data-style="standard" data-interval="6000" data-autoplay>
+    <div class="announcement__inner container" role="region" aria-roledescription="carousel" aria-label="Announcements">
+      <div class="announcement__controls announcement__controls--start">
+        <button type="button" class="announcement__control" data-announcement-prev aria-label="Previous"><i data-icon="chevron-left"></i></button>
+      </div>
+      <div class="announcement__slides">
+        <div class="announcement__slide" data-style="standard">
+          <p class="announcement__text"><span>[ANNOUNCEMENT MESSAGE – delivery or collection message]</span><a href="#" class="announcement__link">Find out more</a></p>
+        </div>
+        <div class="announcement__slide" data-style="offer" hidden>
+          <p class="announcement__text"><span>[OFFER MESSAGE]</span>
+            <countdown-timer class="announcement__countdown" data-end="" id="PreviewCountdown">
+              <span class="visually-hidden">Offer ends [DATE]</span>
+              <span aria-hidden="true" data-countdown-display>Ends in</span>
+            </countdown-timer>
+          </p>
+        </div>
+        <div class="announcement__slide" data-style="clearance" hidden>
+          <p class="announcement__text"><a href="#">[CLEARANCE MESSAGE]</a></p>
+        </div>
+      </div>
+      <div class="announcement__controls announcement__controls--end">
+        <button type="button" class="announcement__control" data-announcement-toggle aria-label="Pause announcements" data-label-pause="Pause announcements" data-label-play="Play announcements">
+          <span data-icon-pause><i data-icon="pause"></i></span>
+          <span data-icon-play hidden><i data-icon="play"></i></span>
+        </button>
+        <button type="button" class="announcement__control" data-announcement-next aria-label="Next"><i data-icon="chevron-right"></i></button>
+      </div>
+    </div>
+  </announcement-bar>
+</div>
+
+<div class="shopify-section">
+<header class="site-header site-header--labels" data-sticky>
+  <div class="utility-bar">
+    <div class="container utility-bar__inner">
+      <a class="utility-bar__phone" href="tel:01257270473"><i data-icon="phone"></i><span><span class="visually-hidden">Call us: </span>01257 270473</span></a>
+      <nav aria-label="Visit Birkacre">
+        <ul class="utility-bar__links" role="list">
+          <li><a href="#">Restaurant</a></li>
+          <li><a href="#">What’s On</a></li>
+          <li><a href="#">Visit Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="header container">
+    <div class="header__start">
+      <button type="button" class="header__icon header__menu-toggle" data-open-dialog="MenuDrawer" aria-controls="MenuDrawer" aria-expanded="false"><i data-icon="menu"></i><span class="header__icon-label">Menu</span></button>
+      <button type="button" class="header__icon" data-open-dialog="SearchModal" aria-controls="SearchModal" aria-expanded="false"><i data-icon="search"></i><span class="header__icon-label">Search</span></button>
+    </div>
+    <a class="header__logo logo" href="#"><span class="logo__text">Birkacre</span></a>
+    <div class="header__end">
+      <a class="header__icon header__account" href="#"><i data-icon="account"></i><span class="header__icon-label">Sign in</span></a>
+      <a class="header__icon header__basket" href="#" id="cart-icon-bubble" data-cart-toggle aria-controls="CartDrawer"><i data-icon="basket"></i><span class="header__icon-label">Basket</span><span class="visually-hidden">, 2 items</span><span class="cart-count" aria-hidden="true">2</span></a>
+    </div>
+
+    <nav class="header__nav" aria-label="Main">
+      <mega-menu class="mega">
+        <ul class="mega__list" role="list">
+          <li class="mega__item">
+            <button type="button" class="mega__trigger" aria-expanded="false" aria-controls="MegaPanel-1">Outdoor Living<i data-icon="chevron-down"></i></button>
+            <div class="mega__panel" id="MegaPanel-1" hidden>
+              <div class="container mega__grid mega__grid--promo">
+                <div class="mega__main">
+                  <a class="mega__shop-all" href="#">Shop all Outdoor Living<i data-icon="arrow-right"></i></a>
+                  <div class="mega__columns">
+                    <div class="mega__column"><p class="mega__heading"><a href="#">Garden furniture</a></p><ul role="list"><li><a href="#">Dining sets</a></li><li><a href="#">Lounge sets</a></li><li><a href="#">Tables and chairs</a></li></ul></div>
+                    <div class="mega__column"><p class="mega__heading"><a href="#">Cooking and warmth</a></p><ul role="list"><li><a href="#">BBQs</a></li><li><a href="#">Heating</a></li></ul></div>
+                    <div class="mega__column"><ul role="list" class="mega__flat"><li><a href="#">Lighting</a></li><li><a href="#">Parasols</a></li><li><a href="#">Accessories</a></li></ul></div>
+                  </div>
+                </div>
+                <div class="mega__promo"><a href="#" class="mega__promo-link"><div class="mega__promo-media"><span class="placeholder-media">[PHOTO]</span></div><p class="hand mega__promo-accent">Staff pick</p><p class="mega__promo-heading">[PROMO HEADING]</p><span class="mega__promo-cta">Shop now</span></a></div>
+              </div>
+            </div>
+          </li>
+          <li class="mega__item">
+            <button type="button" class="mega__trigger" aria-expanded="false" aria-controls="MegaPanel-2">Plants &amp; Gardening<i data-icon="chevron-down"></i></button>
+            <div class="mega__panel" id="MegaPanel-2" hidden>
+              <div class="container mega__grid mega__grid--promo">
+                <div class="mega__main">
+                  <a class="mega__shop-all" href="#">Shop all Plants &amp; Gardening<i data-icon="arrow-right"></i></a>
+                  <div class="mega__columns">
+                    <div class="mega__column"><p class="mega__heading"><a href="#">Plants</a></p><ul role="list"><li><a href="#">Seasonal plants</a></li><li><a href="#">Shrubs</a></li><li><a href="#">Houseplants</a></li></ul></div>
+                    <div class="mega__column"><p class="mega__heading"><a href="#">Grow your own</a></p><ul role="list"><li><a href="#">Seeds and bulbs</a></li></ul></div>
+                    <div class="mega__column"><p class="mega__heading"><a href="#">Garden care</a></p><ul role="list"><li><a href="#">Tools</a></li><li><a href="#">Compost and care</a></li></ul></div>
+                  </div>
+                </div>
+                <div class="mega__promo"><a href="#" class="mega__promo-link"><div class="mega__promo-media"><span class="placeholder-media">[PHOTO]</span></div><p class="mega__promo-heading">[PROMO HEADING]</p><span class="mega__promo-cta">Shop now</span></a></div>
+              </div>
+            </div>
+          </li>
+          <li class="mega__item">
+            <button type="button" class="mega__trigger" aria-expanded="false" aria-controls="MegaPanel-3">Home &amp; Gifts<i data-icon="chevron-down"></i></button>
+            <div class="mega__panel" id="MegaPanel-3" hidden><div class="container mega__grid"><div class="mega__main"><a class="mega__shop-all" href="#">Shop all Home &amp; Gifts<i data-icon="arrow-right"></i></a><div class="mega__columns"><div class="mega__column"><ul role="list" class="mega__flat"><li><a href="#">[CATEGORY]</a></li><li><a href="#">[CATEGORY]</a></li><li><a href="#">[CATEGORY]</a></li></ul></div></div></div></div></div>
+          </li>
+          <li class="mega__item">
+            <button type="button" class="mega__trigger" aria-expanded="false" aria-controls="MegaPanel-4">Christmas<i data-icon="chevron-down"></i></button>
+            <div class="mega__panel" id="MegaPanel-4" hidden><div class="container mega__grid mega__grid--promo"><div class="mega__main"><a class="mega__shop-all" href="#">Shop all Christmas<i data-icon="arrow-right"></i></a><div class="mega__columns"><div class="mega__column"><ul role="list" class="mega__flat"><li><a href="#">Decorations</a></li><li><a href="#">Baubles</a></li><li><a href="#">Trees</a></li><li><a href="#">Lights</a></li></ul></div></div></div><div class="mega__promo"><a href="#" class="mega__promo-link"><div class="mega__promo-media"><span class="placeholder-media">[PHOTO]</span></div><p class="mega__promo-heading">[PROMO HEADING]</p><span class="mega__promo-cta">Shop now</span></a></div></div></div>
+          </li>
+          <li class="mega__item">
+            <button type="button" class="mega__trigger" aria-expanded="false" aria-controls="MegaPanel-5">Foodhall &amp; Deli<i data-icon="chevron-down"></i></button>
+            <div class="mega__panel" id="MegaPanel-5" hidden><div class="container mega__grid"><div class="mega__main"><a class="mega__shop-all" href="#">Shop all Foodhall &amp; Deli<i data-icon="arrow-right"></i></a><div class="mega__columns"><div class="mega__column"><ul role="list" class="mega__flat"><li><a href="#">Wine</a></li><li><a href="#">Chocolates</a></li><li><a href="#">Local produce</a></li><li><a href="#">Hampers</a></li><li><a href="#">Butchers</a></li></ul></div></div></div></div></div>
+          </li>
+          <li class="mega__item"><a class="mega__link" href="#">Clothing</a></li>
+          <li class="mega__item"><a class="mega__link" href="#">Toyshop</a></li>
+          <li class="mega__item"><a class="mega__link" href="#">Birdcare</a></li>
+          <li class="mega__item"><a class="mega__link" href="#">Gift Vouchers</a></li>
+        </ul>
+      </mega-menu>
+    </nav>
+  </div>
+</header>
+</div>
+
+<!-- Menu drawer -->
+<dialog id="MenuDrawer" class="drawer drawer--left menu-drawer" aria-label="Menu">
+  <div class="drawer__header"><span class="drawer__title">Menu</span><button type="button" class="drawer__close" data-close-dialog aria-label="Close"><i data-icon="close"></i></button></div>
+  <nav class="menu-drawer__nav" aria-label="Main">
+    <ul class="menu-drawer__list" role="list">
+      <li><details class="menu-drawer__details"><summary class="menu-drawer__item">Outdoor Living<i data-icon="chevron-down"></i></summary>
+        <ul class="menu-drawer__sublist" role="list">
+          <li><a class="menu-drawer__shop-all" href="#">Shop all Outdoor Living</a></li>
+          <li><details class="menu-drawer__details"><summary class="menu-drawer__subitem">Garden furniture<i data-icon="chevron-down"></i></summary>
+            <ul class="menu-drawer__sublist menu-drawer__sublist--deep" role="list"><li><a href="#">Shop all Garden furniture</a></li><li><a href="#">Dining sets</a></li><li><a href="#">Lounge sets</a></li><li><a href="#">Tables and chairs</a></li></ul></details></li>
+          <li><a class="menu-drawer__subitem" href="#">Lighting</a></li>
+          <li><a class="menu-drawer__subitem" href="#">Parasols</a></li>
+        </ul></details></li>
+      <li><details class="menu-drawer__details"><summary class="menu-drawer__item">Plants &amp; Gardening<i data-icon="chevron-down"></i></summary><ul class="menu-drawer__sublist" role="list"><li><a class="menu-drawer__shop-all" href="#">Shop all Plants &amp; Gardening</a></li><li><a class="menu-drawer__subitem" href="#">Seasonal plants</a></li></ul></details></li>
+      <li><details class="menu-drawer__details"><summary class="menu-drawer__item">Home &amp; Gifts<i data-icon="chevron-down"></i></summary><ul class="menu-drawer__sublist" role="list"><li><a class="menu-drawer__shop-all" href="#">Shop all Home &amp; Gifts</a></li></ul></details></li>
+      <li><details class="menu-drawer__details"><summary class="menu-drawer__item">Christmas<i data-icon="chevron-down"></i></summary><ul class="menu-drawer__sublist" role="list"><li><a class="menu-drawer__shop-all" href="#">Shop all Christmas</a></li></ul></details></li>
+      <li><details class="menu-drawer__details"><summary class="menu-drawer__item">Foodhall &amp; Deli<i data-icon="chevron-down"></i></summary><ul class="menu-drawer__sublist" role="list"><li><a class="menu-drawer__shop-all" href="#">Shop all Foodhall &amp; Deli</a></li></ul></details></li>
+      <li><a class="menu-drawer__item" href="#">Clothing</a></li>
+      <li><a class="menu-drawer__item" href="#">Toyshop</a></li>
+      <li><a class="menu-drawer__item" href="#">Birdcare</a></li>
+      <li><a class="menu-drawer__item" href="#">Gift Vouchers</a></li>
+    </ul>
+  </nav>
+  <ul class="menu-drawer__utility" role="list"><li><a href="#">Restaurant</a></li><li><a href="#">What’s On</a></li><li><a href="#">Visit Us</a></li><li><a href="#">Sign in</a></li></ul>
+  <div class="menu-drawer__info surface-panel">
+    <p><a class="menu-drawer__phone" href="tel:01257270473"><i data-icon="phone"></i>01257 270473</a><br><span class="small muted">Press 1 for the Restaurant</span></p>
+    <p class="small"><strong>Opening hours</strong><br>Monday to Saturday: 9:00am to 4:00pm<br>Sunday: 9:30am to 4:00pm</p>
+  </div>
+</dialog>
+
+<!-- Search -->
+<dialog id="SearchModal" class="search-modal" aria-label="Search the shop">
+  <div class="container search-modal__inner">
+    <predictive-search class="search-modal__search" data-url="/preview-no-search">
+      <form action="#" method="get" role="search" class="search-modal__form" onsubmit="return false">
+        <label class="visually-hidden" for="SearchModal-Input">Search the shop</label>
+        <span class="search-modal__icon"><i data-icon="search"></i></span>
+        <input class="search-modal__input" id="SearchModal-Input" type="search" name="q" placeholder="Search plants, furniture, gifts…" autocomplete="off" aria-controls="SearchModal-Results" autofocus>
+        <button type="button" class="drawer__close" data-close-dialog aria-label="Close"><i data-icon="close"></i></button>
+      </form>
+      <div class="search-modal__popular" data-search-popular>
+        <p class="search-modal__heading">Popular searches</p>
+        <ul class="search-modal__chips" role="list"><li><a class="chip" href="#">[POPULAR SEARCH]</a></li><li><a class="chip" href="#">[POPULAR SEARCH]</a></li><li><a class="chip" href="#">[POPULAR SEARCH]</a></li></ul>
+      </div>
+      <div id="SearchModal-Results" class="search-modal__results" data-search-results>
+        <!-- Sample of what sections/predictive-search.liquid returns -->
+        <div class="predictive">
+          <div class="predictive__grid">
+            <div class="predictive__side">
+              <div class="predictive__group"><p class="search-modal__heading">Suggestions</p><ul role="list" class="predictive__links"><li><a href="#"><mark>[QUERY]</mark> suggestion</a></li></ul></div>
+              <div class="predictive__group"><p class="search-modal__heading">Departments</p><ul role="list" class="predictive__links"><li><a href="#">[COLLECTION]</a></li></ul></div>
+            </div>
+            <div class="predictive__group predictive__products"><p class="search-modal__heading">Products</p>
+              <ul role="list" class="predictive__product-list">
+                <li><a class="predictive__product" href="#"><span class="predictive__thumb"></span><span class="predictive__product-text"><span class="predictive__product-title">[PRODUCT NAME]</span><div class="price"><span class="price__now">£00.00</span></div></span></a></li>
+                <li><a class="predictive__product" href="#"><span class="predictive__thumb"></span><span class="predictive__product-text"><span class="predictive__product-title">[PRODUCT NAME]</span><div class="price price--sale"><span class="price__now">£00.00</span><s class="price__was">£00.00</s></div></span></a></li>
+              </ul>
+            </div>
+          </div>
+          <a class="button button--secondary predictive__all" href="#">See all results for “[QUERY]”</a>
+        </div>
+      </div>
+    </predictive-search>
+  </div>
+</dialog>
+
+<main id="MainContent" tabindex="-1">
+<!-- Hero -->
+<section class="hero hero--medium hero--left" aria-labelledby="Hero-preview">
+  <div class="hero__media"><span class="placeholder-media">[PHOTO – our own displays or stock, landscape, at least 2400px wide]</span></div>
+  <div class="hero__content container">
+    <div class="hero__panel hero__panel--light frame">
+      <p class="hand">Rooted in family since 1983</p>
+      <h1 class="hero__heading h1" id="Hero-preview">[HERO HEADLINE]</h1>
+      <div class="hero__text lead"><p>[ONE OR TWO SHORT SENTENCES]</p></div>
+      <div class="hero__buttons">
+        <a class="button button--primary" href="#">Shop now</a>
+        <a class="button button--secondary" href="#">Plan your visit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Shop by department -->
+<section class="section departments" aria-labelledby="Heading-departments">
+  <div class="container">
+    <div class="section-head"><div><h2 id="Heading-departments">Shop by department</h2></div></div>
+    <ul class="departments__grid departments__grid--4" role="list">
+      <li class="department"><a class="department__link" href="#"><span class="department__media department__media--portrait"><span class="placeholder-media">[PHOTO]</span></span><span class="department__title">Outdoor Living<i data-icon="arrow-right"></i></span></a></li>
+<li class="department"><a class="department__link" href="#"><span class="department__media department__media--portrait"><span class="placeholder-media">[PHOTO]</span></span><span class="department__title">Plants &amp; Gardening<i data-icon="arrow-right"></i></span></a></li>
+<li class="department"><a class="department__link" href="#"><span class="department__media department__media--portrait"><span class="placeholder-media">[PHOTO]</span></span><span class="department__title">Home &amp; Gifts<i data-icon="arrow-right"></i></span></a></li>
+<li class="department"><a class="department__link" href="#"><span class="department__media department__media--portrait"><span class="placeholder-media">[PHOTO]</span></span><span class="department__title">Christmas<i data-icon="arrow-right"></i></span></a></li>
+<li class="department"><a class="department__link" href="#"><span class="department__media department__media--portrait"><span class="placeholder-media">[PHOTO]</span></span><span class="department__title">Foodhall &amp; Deli<i data-icon="arrow-right"></i></span></a></li>
+<li class="department"><a class="department__link" href="#"><span class="department__media department__media--portrait"><span class="placeholder-media">[PHOTO]</span></span><span class="department__title">Clothing<i data-icon="arrow-right"></i></span></a></li>
+<li class="department"><a class="department__link" href="#"><span class="department__media department__media--portrait"><span class="placeholder-media">[PHOTO]</span></span><span class="department__title">Toyshop<i data-icon="arrow-right"></i></span></a></li>
+<li class="department"><a class="department__link" href="#"><span class="department__media department__media--portrait"><span class="placeholder-media">[PHOTO]</span></span><span class="department__title">Birdcare<i data-icon="arrow-right"></i></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Seasonal edit -->
+<section class="section surface-panel" aria-labelledby="Heading-seasonal">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="hand">Just in</p><h2 id="Heading-seasonal">The seasonal edit</h2></div>
+      <a class="section-head__link" href="#">View all<span class="visually-hidden"> – The seasonal edit</span><i data-icon="arrow-right"></i></a>
+    </div>
+    <slider-component class="slider">
+      <ul class="slider__track product-row" id="Slider-seasonal" role="list" tabindex="-1">
+        <li class="slider__slide"><article class="card"><div class="card__media"><span class="placeholder-media">[PHOTO 4:5]</span><div class="card__badges badge-row"><span class="badge badge--offer">Offer</span></div></div><div class="card__info"><h3 class="card__title"><a class="card__link" href="#">[PRODUCT NAME]</a></h3><div class="price price--sale"><span class="visually-hidden">Now</span><span class="price__now">&pound;00.00</span><span class="visually-hidden">Was</span><s class="price__was">&pound;00.00</s></div><p class="card__offer">[MULTI-BUY MESSAGE]</p><p class="card__delivery"><i data-icon="delivery"></i>[DELIVERY LINE]</p></div><div class="card__actions"><button type="button" class="button button--secondary button--full card__button">Add to basket</button></div></article></li>
+<li class="slider__slide"><article class="card"><div class="card__media"><span class="placeholder-media">[PHOTO 4:5]</span><div class="card__badges badge-row"><span class="badge badge--new">New</span><span class="badge badge--staff-pick">Staff pick</span></div></div><div class="card__info"><h3 class="card__title"><a class="card__link" href="#">[PRODUCT NAME]</a></h3><div class="price"><span class="price__from">From</span> <span class="price__now">&pound;00.00</span></div><div class="card__swatches"><span class="visually-hidden">Available in 4 colours</span><ul role="list" aria-hidden="true"><li class="card__swatch" style="--swatch:#19412A"></li><li class="card__swatch" style="--swatch:#BEAA92"></li><li class="card__swatch" style="--swatch:#6A6643"></li><li class="card__swatch" style="--swatch:#EEE4D8"></li></ul></div><p class="card__delivery"><i data-icon="delivery"></i>[DELIVERY LINE]</p></div><div class="card__actions"><a class="button button--secondary button--full card__button" href="#">Choose options</a></div></article></li>
+<li class="slider__slide"><article class="card"><div class="card__media"><span class="placeholder-media">[PHOTO 4:5]</span><div class="card__badges badge-row"><span class="badge badge--low-stock">Low stock</span></div></div><div class="card__info"><h3 class="card__title"><a class="card__link" href="#">[PRODUCT NAME]</a></h3><div class="price"><span class="price__now">&pound;00.00</span></div><p class="card__delivery"><i data-icon="store"></i>Click &amp; collect only</p></div><div class="card__actions"><button type="button" class="button button--secondary button--full card__button">Add to basket</button></div></article></li>
+<li class="slider__slide"><article class="card"><div class="card__media"><span class="placeholder-media">[PHOTO 4:5]</span><div class="card__badges badge-row"><span class="badge badge--clearance">Clearance</span></div></div><div class="card__info"><h3 class="card__title"><a class="card__link" href="#">[PRODUCT NAME]</a></h3><div class="price price--sale"><span class="visually-hidden">Now</span><span class="price__now">&pound;00.00</span><span class="visually-hidden">Was</span><s class="price__was">&pound;00.00</s></div><p class="card__delivery"><i data-icon="delivery"></i>[DELIVERY LINE]</p></div><div class="card__actions"><button type="button" class="button button--secondary button--full card__button">Add to basket</button></div></article></li>
+<li class="slider__slide"><article class="card"><div class="card__media"><span class="placeholder-media">[PHOTO 4:5]</span><div class="card__badges badge-row"><span class="badge badge--offer">Offer</span></div></div><div class="card__info"><h3 class="card__title"><a class="card__link" href="#">[PRODUCT NAME]</a></h3><div class="price price--sale"><span class="visually-hidden">Now</span><span class="price__now">&pound;00.00</span><span class="visually-hidden">Was</span><s class="price__was">&pound;00.00</s></div><p class="card__offer">[MULTI-BUY MESSAGE]</p><p class="card__delivery"><i data-icon="delivery"></i>[DELIVERY LINE]</p></div><div class="card__actions"><button type="button" class="button button--secondary button--full card__button">Add to basket</button></div></article></li>
+<li class="slider__slide"><article class="card"><div class="card__media"><span class="placeholder-media">[PHOTO 4:5]</span><div class="card__badges badge-row"><span class="badge badge--new">New</span><span class="badge badge--staff-pick">Staff pick</span></div></div><div class="card__info"><h3 class="card__title"><a class="card__link" href="#">[PRODUCT NAME]</a></h3><div class="price"><span class="price__from">From</span> <span class="price__now">&pound;00.00</span></div><div class="card__swatches"><span class="visually-hidden">Available in 4 colours</span><ul role="list" aria-hidden="true"><li class="card__swatch" style="--swatch:#19412A"></li><li class="card__swatch" style="--swatch:#BEAA92"></li><li class="card__swatch" style="--swatch:#6A6643"></li><li class="card__swatch" style="--swatch:#EEE4D8"></li></ul></div><p class="card__delivery"><i data-icon="delivery"></i>[DELIVERY LINE]</p></div><div class="card__actions"><a class="button button--secondary button--full card__button" href="#">Choose options</a></div></article></li>
+<li class="slider__slide"><article class="card"><div class="card__media"><span class="placeholder-media">[PHOTO 4:5]</span><div class="card__badges badge-row"><span class="badge badge--low-stock">Low stock</span></div></div><div class="card__info"><h3 class="card__title"><a class="card__link" href="#">[PRODUCT NAME]</a></h3><div class="price"><span class="price__now">&pound;00.00</span></div><p class="card__delivery"><i data-icon="store"></i>Click &amp; collect only</p></div><div class="card__actions"><button type="button" class="button button--secondary button--full card__button">Add to basket</button></div></article></li>
+<li class="slider__slide"><article class="card"><div class="card__media"><span class="placeholder-media">[PHOTO 4:5]</span><div class="card__badges badge-row"><span class="badge badge--clearance">Clearance</span></div></div><div class="card__info"><h3 class="card__title"><a class="card__link" href="#">[PRODUCT NAME]</a></h3><div class="price price--sale"><span class="visually-hidden">Now</span><span class="price__now">&pound;00.00</span><span class="visually-hidden">Was</span><s class="price__was">&pound;00.00</s></div><p class="card__delivery"><i data-icon="delivery"></i>[DELIVERY LINE]</p></div><div class="card__actions"><button type="button" class="button button--secondary button--full card__button">Add to basket</button></div></article></li>
+
+      </ul>
+      <div class="slider__buttons">
+        <button type="button" class="slider__button" data-slider-prev aria-controls="Slider-seasonal" aria-label="Show previous products"><i data-icon="chevron-left"></i></button>
+        <button type="button" class="slider__button" data-slider-next aria-controls="Slider-seasonal" aria-label="Show next products"><i data-icon="chevron-right"></i></button>
+      </div>
+    </slider-component>
+  </div>
+</section>
+
+<!-- Best sellers -->
+<section class="section" aria-labelledby="Heading-best">
+  <div class="container">
+    <div class="section-head">
+      <div><h2 id="Heading-best">Best sellers</h2></div>
+      <a class="section-head__link" href="#">View all<span class="visually-hidden"> – Best sellers</span><i data-icon="arrow-right"></i></a>
+    </div>
+    <ul class="product-grid" role="list">
+      <li class="slider__slide"><article class="card"><div class="card__media"><span class="placeholder-media">[PHOTO 4:5]</span><div class="card__badges badge-row"><span class="badge badge--offer">Offer</span></div></div><div class="card__info"><h3 class="card__title"><a class="card__link" href="#">[PRODUCT NAME]</a></h3><div class="price price--sale"><span class="visually-hidden">Now</span><span class="price__now">&pound;00.00</span><span class="visually-hidden">Was</span><s class="price__was">&pound;00.00</s></div><p class="card__offer">[MULTI-BUY MESSAGE]</p><p class="card__delivery"><i data-icon="delivery"></i>[DELIVERY LINE]</p></div><div class="card__actions"><button type="button" class="button button--secondary button--full card__button">Add to basket</button></div></article></li>
+<li class="slider__slide"><article class="card"><div class="card__media"><span class="placeholder-media">[PHOTO 4:5]</span><div class="card__badges badge-row"><span class="badge badge--new">New</span><span class="badge badge--staff-pick">Staff pick</span></div></div><div class="card__info"><h3 class="card__title"><a class="card__link" href="#">[PRODUCT NAME]</a></h3><div class="price"><span class="price__from">From</span> <span class="price__now">&pound;00.00</span></div><div class="card__swatches"><span class="visually-hidden">Available in 4 colours</span><ul role="list" aria-hidden="true"><li class="card__swatch" style="--swatch:#19412A"></li><li class="card__swatch" style="--swatch:#BEAA92"></li><li class="card__swatch" style="--swatch:#6A6643"></li><li class="card__swatch" style="--swatch:#EEE4D8"></li></ul></div><p class="card__delivery"><i data-icon="delivery"></i>[DELIVERY LINE]</p></div><div class="card__actions"><a class="button button--secondary button--full card__button" href="#">Choose options</a></div></article></li>
+<li class="slider__slide"><article class="card"><div class="card__media"><span class="placeholder-media">[PHOTO 4:5]</span><div class="card__badges badge-row"><span class="badge badge--low-stock">Low stock</span></div></div><div class="card__info"><h3 class="card__title"><a class="card__link" href="#">[PRODUCT NAME]</a></h3><div class="price"><span class="price__now">&pound;00.00</span></div><p class="card__delivery"><i data-icon="store"></i>Click &amp; collect only</p></div><div class="card__actions"><button type="button" class="button button--secondary button--full card__button">Add to basket</button></div></article></li>
+<li class="slider__slide"><article class="card"><div class="card__media"><span class="placeholder-media">[PHOTO 4:5]</span><div class="card__badges badge-row"><span class="badge badge--clearance">Clearance</span></div></div><div class="card__info"><h3 class="card__title"><a class="card__link" href="#">[PRODUCT NAME]</a></h3><div class="price price--sale"><span class="visually-hidden">Now</span><span class="price__now">&pound;00.00</span><span class="visually-hidden">Was</span><s class="price__was">&pound;00.00</s></div><p class="card__delivery"><i data-icon="delivery"></i>[DELIVERY LINE]</p></div><div class="card__actions"><button type="button" class="button button--secondary button--full card__button">Add to basket</button></div></article></li>
+
+    </ul>
+  </div>
+</section>
+
+<!-- Complete the look -->
+<section class="section look look--image-left" aria-labelledby="Heading-look">
+  <div class="container look__grid">
+    <look-hotspots class="look__media" style="aspect-ratio: 4 / 3">
+      <span class="placeholder-media" style="aspect-ratio: 4 / 3">[PHOTO – a styled room set or garden display]</span>
+      <div class="hotspot" style="--x: 30%; --y: 60%">
+        <button type="button" class="hotspot__button" aria-expanded="false" aria-controls="Hotspot-1"><span aria-hidden="true">1</span><span class="visually-hidden">[PRODUCT NAME] – show details</span></button>
+        <div class="hotspot__popover" id="Hotspot-1" hidden><p class="hotspot__title">[PRODUCT NAME]</p><div class="price"><span class="price__now">£00.00</span></div><a class="button button--link" href="#">View product</a></div>
+      </div>
+      <div class="hotspot hotspot--left" style="--x: 65%; --y: 45%">
+        <button type="button" class="hotspot__button" aria-expanded="false" aria-controls="Hotspot-2"><span aria-hidden="true">2</span><span class="visually-hidden">[PRODUCT NAME] – show details</span></button>
+        <div class="hotspot__popover" id="Hotspot-2" hidden><p class="hotspot__title">[PRODUCT NAME]</p><div class="price"><span class="price__now">£00.00</span></div><a class="button button--link" href="#">View product</a></div>
+      </div>
+      <div class="hotspot hotspot--up" style="--x: 50%; --y: 80%">
+        <button type="button" class="hotspot__button" aria-expanded="false" aria-controls="Hotspot-3"><span aria-hidden="true">3</span><span class="visually-hidden">[PRODUCT NAME] – show details</span></button>
+        <div class="hotspot__popover" id="Hotspot-3" hidden><p class="hotspot__title">[PRODUCT NAME]</p><div class="price"><span class="price__now">£00.00</span></div><a class="button button--link" href="#">View product</a></div>
+      </div>
+    </look-hotspots>
+    <div class="look__content">
+      <h2 id="Heading-look">Complete the look</h2>
+      <div class="look__text"><p>[SHORT DESCRIPTION OF THE SET-UP]</p></div>
+      <ol class="look__list" role="list">
+        <li class="look__item"><span class="look__number" aria-hidden="true">1</span><span class="look__thumb"></span><span class="look__details"><a class="look__title" href="#">[PRODUCT NAME]</a><span class="price"><span class="price__now">£00.00</span></span></span><a class="button--link look__options" href="#">Choose options</a></li>
+        <li class="look__item"><span class="look__number" aria-hidden="true">2</span><span class="look__thumb"></span><span class="look__details"><a class="look__title" href="#">[PRODUCT NAME]</a><span class="price"><span class="price__now">£00.00</span></span></span><button type="button" class="button button--secondary look__add">Add</button></li>
+        <li class="look__item"><span class="look__number" aria-hidden="true">3</span><span class="look__thumb"></span><span class="look__details"><a class="look__title" href="#">[PRODUCT NAME]</a><span class="price"><span class="price__now">£00.00</span></span></span><button type="button" class="button button--secondary look__add">Add</button></li>
+      </ol>
+      <a class="button button--quiet" href="#">Shop the collection</a>
+    </div>
+  </div>
+</section>
+
+<!-- Visit strip -->
+<section class="section visit surface-panel" aria-labelledby="Heading-visit">
+  <div class="container">
+    <div class="section-head"><div><h2 id="Heading-visit">More than a garden centre</h2></div></div>
+    <ul class="visit__grid" role="list">
+      <li class="visit-card">
+        <div class="visit-card__media"><span class="placeholder-media">[PHOTO]</span></div>
+        <div class="visit-card__body">
+          <p class="eyebrow">Visit us</p>
+          <h3 class="visit-card__heading">Plan your visit</h3>
+          <div class="visit-card__text"><p>[PARKING, ACCESS AND DOG-FRIENDLY INFO – TO CONFIRM]</p></div>
+          <p class="visit-card__hours"><i data-icon="clock"></i><span>Monday to Saturday: 9:00am to 4:00pm<br>Sunday: 9:30am to 4:00pm</span></p>
+          <a class="visit-card__link" href="#">Directions and parking<i data-icon="arrow-right"></i></a>
+        </div>
+      </li>
+      <li class="visit-card">
+        <div class="visit-card__media"><span class="placeholder-media">[PHOTO]</span></div>
+        <div class="visit-card__body">
+          <p class="eyebrow">Restaurant</p>
+          <h3 class="visit-card__heading">Breakfast, lunch and cake</h3>
+          <div class="visit-card__text"><p>Dog-friendly tables are phone booking only – call 01257 270473 and press 1.</p></div>
+          <p class="visit-card__hours"><i data-icon="clock"></i><span>Breakfast until 11:00am<br>Lunch 11:30am to 3:00pm<br>Drinks all day</span></p>
+          <a class="visit-card__link" href="#">Book a table<i data-icon="arrow-right"></i></a>
+        </div>
+      </li>
+      <li class="visit-card">
+        <div class="visit-card__media"><span class="placeholder-media">[PHOTO]</span></div>
+        <div class="visit-card__body">
+          <p class="eyebrow">What’s on</p>
+          <h3 class="visit-card__heading">[EVENTS HEADING]</h3>
+          <div class="visit-card__text"><p>[EVENTS TEXT]</p></div>
+          <a class="visit-card__link" href="#">See what’s on<i data-icon="arrow-right"></i></a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Family story -->
+<section class="section story story--image-left" aria-labelledby="Heading-story">
+  <div class="container story__grid">
+    <div class="story__media"><span class="placeholder-media">[PHOTO – the family, or an early photo of Birkacre]</span></div>
+    <div class="story__content frame">
+      <p class="hand">Since 1983</p>
+      <h2 id="Heading-story">Rooted in family since 1983</h2>
+      <div class="rte story__text"><p>[FAMILY STORY – two or three sentences about how Birkacre started and who runs it today.]</p></div>
+      <a class="button button--secondary" href="#">Read our story</a>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="section reviews" aria-labelledby="Heading-reviews">
+  <div class="container">
+    <div class="section-head">
+      <div><h2 id="Heading-reviews">Kind words</h2><div class="section-head__text"><p>[OVERALL RATING AND SOURCE – e.g. from your reviews app or Google]</p></div></div>
+      <a class="section-head__link" href="#">Read all reviews<i data-icon="arrow-right"></i></a>
+    </div>
+    <slider-component class="slider slider--reviews">
+      <ul class="slider__track reviews__track" id="Slider-reviews" role="list" tabindex="-1">
+        <li class="slider__slide review"><figure class="review__inner"><p class="review__stars"><span class="visually-hidden">Rated 5 out of 5</span><span aria-hidden="true"><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i><i data-icon="star"></i></span></p><blockquote class="review__quote"><p>[REVIEW TEXT]</p></blockquote><figcaption class="review__author"><span class="review__name">[CUSTOMER NAME]</span><span class="review__source">[SOURCE]</span></figcaption></figure></li>
+        <li class="slider__slide review"><figure class="review__inner"><blockquote class="review__quote"><p>[REVIEW TEXT]</p></blockquote><figcaption class="review__author"><span class="review__name">[CUSTOMER NAME]</span></figcaption></figure></li>
+        <li class="slider__slide review"><figure class="review__inner"><blockquote class="review__quote"><p>[REVIEW TEXT]</p></blockquote><figcaption class="review__author"><span class="review__name">[CUSTOMER NAME]</span></figcaption></figure></li>
+      </ul>
+      <div class="slider__buttons">
+        <button type="button" class="slider__button" data-slider-prev aria-controls="Slider-reviews" aria-label="Previous"><i data-icon="chevron-left"></i></button>
+        <button type="button" class="slider__button" data-slider-next aria-controls="Slider-reviews" aria-label="Next"><i data-icon="chevron-right"></i></button>
+      </div>
+    </slider-component>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="section newsletter" aria-labelledby="Heading-newsletter">
+  <div class="container container--narrow">
+    <div class="newsletter__panel surface-panel frame frame--forest">
+      <h2 id="Heading-newsletter">Garden news, straight to your inbox</h2>
+      <div class="newsletter__text"><p>[NEWSLETTER TEXT – e.g. seasonal ideas, events and offers.]</p></div>
+      <form class="newsletter-form" onsubmit="return false">
+        <div class="field">
+          <label class="field__label" for="Newsletter-Email">Email address</label>
+          <div class="newsletter-form__row">
+            <input class="input" id="Newsletter-Email" type="email" autocomplete="email" required placeholder="you@example.com">
+            <button type="submit" class="button button--primary">Sign up</button>
+          </div>
+        </div>
+      </form>
+      <div class="small newsletter__privacy"><p>You can unsubscribe at any time. [LINK TO PRIVACY POLICY]</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== Footer group ===== -->
+<div class="shopify-section">
+<footer class="footer surface-pine">
+  <div class="container footer__main">
+    <div class="footer__brand">
+      <a class="logo footer__logo" href="#"><span class="logo__text">Birkacre</span></a>
+      <p class="hand footer__brand-line">Rooted in family since 1983.</p>
+      <p class="footer__address">[ADDRESS – TO CONFIRM]</p>
+      <p><a class="footer__phone" href="tel:01257270473">01257 270473</a><br><span class="small">Press 1 for the Restaurant</span></p>
+    </div>
+    <div class="footer__block"><h2 class="footer__heading">Shop</h2><ul class="footer__links" role="list"><li><a href="#">[LINK]</a></li><li><a href="#">[LINK]</a></li><li><a href="#">Gift Vouchers</a></li></ul></div>
+    <div class="footer__block"><h2 class="footer__heading">Visit Birkacre</h2><ul class="footer__links" role="list"><li><a href="#">Restaurant</a></li><li><a href="#">What’s On</a></li><li><a href="#">Visit Us</a></li><li><a href="#">About us</a></li></ul></div>
+    <div class="footer__block"><h2 class="footer__heading">Help</h2><ul class="footer__links" role="list"><li><a href="#">Delivery &amp; Returns</a></li><li><a href="#">FAQs</a></li><li><a href="#">Garden advice</a></li></ul></div>
+    <div class="footer__block"><h2 class="footer__heading">Opening hours</h2><p>Monday to Saturday: 9:00am to 4:00pm<br>Sunday: 9:30am to 4:00pm</p><p class="footer__subheading">Restaurant</p><p>Breakfast until 11:00am<br>Lunch 11:30am to 3:00pm<br>Drinks all day</p></div>
+  </div>
+
+  <div class="container footer__bottom">
+    <ul class="footer__social" role="list">
+      <li><a href="#"><i data-icon="facebook"></i><span class="visually-hidden">Birkacre on Facebook</span></a></li>
+      <li><a href="#"><i data-icon="instagram"></i><span class="visually-hidden">Birkacre on Instagram</span></a></li>
+    </ul>
+    <div class="footer__payments"><span class="small">[PAYMENT ICONS – shown automatically from Shopify Payments]</span></div>
+    <div class="footer__legal"><p class="small">© 2026 Birkacre Garden Centre. All prices include VAT.</p><ul class="footer__policies" role="list"><li><a class="small" href="#">[POLICY]</a></li><li><a class="small" href="#">[POLICY]</a></li></ul></div>
+  </div>
+</footer>
+</div>
+
+<!-- Basket drawer -->
+<dialog id="CartDrawer" class="drawer drawer--right cart-drawer" aria-labelledby="CartDrawer-Title">
+  <div class="cart cart--drawer" data-cart-section="cart-drawer">
+    <div class="cart__header">
+      <h2 class="cart__title h3" id="CartDrawer-Title">Your basket <span class="cart__title-count">(2)</span></h2>
+      <button type="button" class="drawer__close" data-close-dialog aria-label="Close basket"><i data-icon="close"></i></button>
+    </div>
+    <div class="cart__body">
+      <div class="delivery-progress">
+        <p class="delivery-progress__text">Spend £[00.00] more for free delivery</p>
+        <div class="delivery-progress__track" role="progressbar" aria-label="Progress towards free delivery" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span class="delivery-progress__fill" style="width: 60%"></span></div>
+      </div>
+      <form action="#" method="post" id="CartForm-drawer" class="cart__form" novalidate>
+        <ul class="cart__items" role="list">
+          <li class="cart-item">
+            <a class="cart-item__media" href="#" tabindex="-1" aria-hidden="true"></a>
+            <div class="cart-item__details">
+              <a class="cart-item__title" href="#">[PRODUCT NAME]</a>
+              <p class="cart-item__meta">Colour: [COLOUR]</p>
+              <p class="cart-item__meta">[DELIVERY MESSAGE FROM METAFIELD]</p>
+              <div class="cart-item__actions">
+                <div class="quantity quantity--small"><button type="button" data-qty-step="-1" aria-label="Decrease quantity for [PRODUCT NAME]"><i data-icon="minus"></i></button><input type="number" name="updates[]" value="1" min="0" data-line="1" id="Quantity-drawer-1" aria-label="Quantity for [PRODUCT NAME]"><button type="button" data-qty-step="1" aria-label="Increase quantity for [PRODUCT NAME]"><i data-icon="plus"></i></button></div>
+                <a class="cart-item__remove" href="#" data-remove-line="1">Remove<span class="visually-hidden"> [PRODUCT NAME]</span></a>
+              </div>
+            </div>
+            <div class="cart-item__price"><span class="price__now">£00.00</span></div>
+          </li>
+          <li class="cart-item">
+            <a class="cart-item__media" href="#" tabindex="-1" aria-hidden="true"></a>
+            <div class="cart-item__details">
+              <a class="cart-item__title" href="#">[PRODUCT NAME]</a>
+              <p class="offer-message offer-message--inline">[MULTI-BUY DISCOUNT] (−£0.00)</p>
+              <div class="cart-item__actions">
+                <div class="quantity quantity--small"><button type="button" data-qty-step="-1" aria-label="Decrease quantity"><i data-icon="minus"></i></button><input type="number" name="updates[]" value="10" min="0" data-line="2" id="Quantity-drawer-2" aria-label="Quantity"><button type="button" data-qty-step="1" aria-label="Increase quantity"><i data-icon="plus"></i></button></div>
+                <a class="cart-item__remove" href="#" data-remove-line="2">Remove<span class="visually-hidden"> [PRODUCT NAME]</span></a>
+              </div>
+            </div>
+            <div class="cart-item__price"><span class="visually-hidden">Was</span><s class="price__was">£00.00</s><span class="visually-hidden">Now</span><span class="price__now">£00.00</span></div>
+          </li>
+        </ul>
+      </form>
+      <div class="cart-recs">
+        <p class="cart-recs__heading">Goes nicely with</p>
+        <ul class="cart-recs__list" role="list">
+          <li class="cart-rec"><a class="cart-rec__media" href="#" tabindex="-1" aria-hidden="true"></a><div class="cart-rec__details"><a class="cart-rec__title" href="#">[PRODUCT NAME]</a><div class="price"><span class="price__now">£00.00</span></div></div><button type="button" class="button button--secondary cart-rec__add">Add<span class="visually-hidden"> [PRODUCT NAME]</span></button></li>
+          <li class="cart-rec"><a class="cart-rec__media" href="#" tabindex="-1" aria-hidden="true"></a><div class="cart-rec__details"><a class="cart-rec__title" href="#">[PRODUCT NAME]</a><div class="price"><span class="price__from">From</span> <span class="price__now">£00.00</span></div></div><a class="button--link cart-rec__options" href="#">Choose options</a></li>
+        </ul>
+      </div>
+      <div class="cart__gift frame">
+        <span class="cart__gift-icon"><i data-icon="gift"></i></span>
+        <div><p class="cart__gift-heading">Buying for someone else?</p><p class="small">A Birkacre gift voucher lets them choose.</p><a class="button button--link" href="#">Choose a gift voucher</a></div>
+      </div>
+    </div>
+    <div class="cart__footer">
+      <p class="cart__row cart__subtotal"><span>Subtotal</span><span class="price__now">£00.00</span></p>
+      <p class="small muted">All prices include VAT. Choose click &amp; collect or delivery at checkout.</p>
+      <button type="button" class="button button--primary button--full">Checkout</button>
+      <button type="button" class="button button--link button--full" data-close-dialog>Continue shopping</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="visually-hidden" role="status" aria-live="polite" id="LiveRegion"></div>
+
+<div class="preview-bar" aria-label="Preview controls">
+  <a href="../index.html">All pages</a>
+  <label>Season
+    <select onchange="document.documentElement.dataset.season = this.value">
+      <option value="everyday">Everyday</option>
+      <option value="christmas">Christmas</option>
+    </select>
+  </label>
+</div>
+
+<script>
+  /* Preview-only: swap <i data-icon> for the same SVGs as snippets/icon.liquid, and set a sample countdown. */
+  (() => {
+    const s = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+    const icons = {
+      search: `<svg ${s}><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>`,
+      account: `<svg ${s}><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/></svg>`,
+      basket: `<svg ${s}><path d="M3.5 9.5h17l-1.6 9.2a1.5 1.5 0 0 1-1.5 1.3H6.6a1.5 1.5 0 0 1-1.5-1.3L3.5 9.5z"/><path d="M8.5 9.5l3-5.5M15.5 9.5l-3-5.5"/></svg>`,
+      menu: `<svg ${s}><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>`,
+      close: `<svg ${s}><path d="M6 6l12 12M18 6L6 18"/></svg>`,
+      'chevron-down': `<svg ${s}><path d="M6 9.5l6 6 6-6"/></svg>`,
+      'chevron-left': `<svg ${s}><path d="M14.5 6l-6 6 6 6"/></svg>`,
+      'chevron-right': `<svg ${s}><path d="M9.5 6l6 6-6 6"/></svg>`,
+      'arrow-right': `<svg ${s}><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg>`,
+      plus: `<svg ${s}><path d="M12 5v14M5 12h14"/></svg>`,
+      minus: `<svg ${s}><path d="M5 12h14"/></svg>`,
+      pause: `<svg fill="currentColor"><rect x="7" y="5.5" width="3" height="13" rx="0.5"/><rect x="14" y="5.5" width="3" height="13" rx="0.5"/></svg>`,
+      play: `<svg fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>`,
+      phone: `<svg ${s}><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>`,
+      gift: `<svg ${s}><rect x="3.5" y="8.5" width="17" height="4"/><path d="M5 12.5v8h14v-8M12 8.5v12M12 8.5c-1.5-3.5-5.5-4-5.5-1.5S12 8.5 12 8.5zM12 8.5c1.5-3.5 5.5-4 5.5-1.5S12 8.5 12 8.5z"/></svg>`,
+      delivery: `<svg ${s}><path d="M2.5 6.5h11v9.5h-11zM13.5 10h4l3 3.5V16h-7"/><circle cx="7" cy="17.5" r="1.8" style="fill: var(--color-bg)"/><circle cx="17" cy="17.5" r="1.8" style="fill: var(--color-bg)"/></svg>`,
+      store: `<svg ${s}><path d="M3.5 9.5L5 4.5h14l1.5 5M3.5 9.5h17M3.5 9.5c0 1.4 1.2 2.5 2.8 2.5s2.8-1.1 2.8-2.5c0 1.4 1.2 2.5 2.9 2.5s2.9-1.1 2.9-2.5c0 1.4 1.2 2.5 2.8 2.5s2.8-1.1 2.8-2.5M5 12v8h14v-8M10 20v-5h4v5"/></svg>`,
+      filter: `<svg ${s}><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.2"/><circle cx="9.5" cy="17" r="2.2"/></svg>`,
+      zoom: `<svg ${s}><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg>`,
+      'map-pin': `<svg ${s}><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>`,
+      clock: `<svg ${s}><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`,
+      star: `<svg fill="currentColor"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg>`,
+      'star-empty': `<svg fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg>`,
+      facebook: `<svg fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg>`,
+      instagram: `<svg fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor"/></svg>`
+    };
+    document.querySelectorAll('i[data-icon]').forEach((i) => {
+      const t = document.createElement('template');
+      t.innerHTML = icons[i.dataset.icon] || '';
+      const svg = t.content.firstElementChild;
+      if (!svg) return;
+      svg.setAttribute('class', `icon icon--${i.dataset.icon}`);
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('focusable', 'false');
+      i.replaceWith(svg);
+    });
+    const cd = document.getElementById('PreviewCountdown');
+    if (cd) cd.dataset.end = Math.floor(Date.now() / 1000) + 2 * 86400 + 5 * 3600 + 17 * 60;
+  })();
+</script>
+</body>
+</html>

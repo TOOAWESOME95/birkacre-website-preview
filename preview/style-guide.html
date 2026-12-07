@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en-GB" data-season="everyday">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Birkacre style guide (preview)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Open+Sans:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/style-guide.css">
+</head>
+<body>
+  <a class="skip-link" href="#MainContent">Skip to content</a>
+  <main id="MainContent" tabindex="-1">
+<div class="sg container">
+  <header class="sg-header">
+    <p class="eyebrow">Birkacre Garden Centre &middot; Brand style guide</p>
+    <h1>Design tokens</h1>
+    <p class="lead">The colours, type, spacing and components every page of the new shop is built from. Internal reference only &ndash; this page is hidden from search engines.</p>
+    <p class="hand">Rooted in family since 1983</p>
+    <nav aria-label="Style guide sections">
+      <ul class="sg-nav">
+        <li><a href="#sg-colour">Colour</a></li>
+        <li><a href="#sg-contrast">Contrast</a></li>
+        <li><a href="#sg-type">Typography</a></li>
+        <li><a href="#sg-space">Spacing</a></li>
+        <li><a href="#sg-buttons">Buttons</a></li>
+        <li><a href="#sg-badges">Badges and offers</a></li>
+        <li><a href="#sg-prices">Prices</a></li>
+        <li><a href="#sg-forms">Forms</a></li>
+        <li><a href="#sg-frames">Frames and surfaces</a></li>
+        <li><a href="#sg-season">Seasonal mode</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ============ Colour ============ -->
+  <section class="sg-section" id="sg-colour" aria-labelledby="sg-colour-title">
+    <h2 id="sg-colour-title">Colour</h2>
+    <p>The signed-off brand palette. These values are fixed in <code>tokens.css</code> and are not editable in the theme editor, so the brand stays consistent.</p>
+
+    <h3 class="h4 sg-sub">Core</h3>
+    <div class="sg-grid">
+      <div class="sg-colour"><div class="sg-colour__chip" style="--chip:#AB2430"></div><span class="sg-colour__name">Birkacre Red</span><span class="sg-colour__hex">#AB2430</span><span>Calls to action, the rose, offers. Never decoration.</span></div>
+      <div class="sg-colour"><div class="sg-colour__chip" style="--chip:#19412A"></div><span class="sg-colour__name">Forest Green</span><span class="sg-colour__hex">#19412A</span><span>Main text, headings, everyday prices.</span></div>
+      <div class="sg-colour"><div class="sg-colour__chip" style="--chip:#20372A"></div><span class="sg-colour__name">Midnight Pine</span><span class="sg-colour__hex">#20372A</span><span>Dark sections, footer.</span></div>
+      <div class="sg-colour"><div class="sg-colour__chip" style="--chip:#F8F5EF"></div><span class="sg-colour__name">Soft White</span><span class="sg-colour__hex">#F8F5EF</span><span>Main background.</span></div>
+      <div class="sg-colour"><div class="sg-colour__chip" style="--chip:#EEE4D8"></div><span class="sg-colour__name">Warm Linen</span><span class="sg-colour__hex">#EEE4D8</span><span>Panels, cards.</span></div>
+    </div>
+
+    <h3 class="h4 sg-sub">Supporting</h3>
+    <div class="sg-grid sg-grid--6">
+      <div class="sg-colour"><div class="sg-colour__chip" style="--chip:#7C957D"></div><span class="sg-colour__name">Sage</span><span class="sg-colour__hex">#7C957D</span><span>Decorative only</span></div>
+      <div class="sg-colour"><div class="sg-colour__chip" style="--chip:#8CA89C"></div><span class="sg-colour__name">Eucalyptus</span><span class="sg-colour__hex">#8CA89C</span><span>Decorative only</span></div>
+      <div class="sg-colour"><div class="sg-colour__chip" style="--chip:#BEAA92"></div><span class="sg-colour__name">Sandy Taupe</span><span class="sg-colour__hex">#BEAA92</span><span>Rules and frames</span></div>
+      <div class="sg-colour"><div class="sg-colour__chip" style="--chip:#6A6643"></div><span class="sg-colour__name">Muted Olive</span><span class="sg-colour__hex">#6A6643</span><span>Secondary text</span></div>
+      <div class="sg-colour"><div class="sg-colour__chip" style="--chip:#ECC0B1"></div><span class="sg-colour__name">Blush</span><span class="sg-colour__hex">#ECC0B1</span><span>Light panels</span></div>
+      <div class="sg-colour"><div class="sg-colour__chip" style="--chip:#BA807C"></div><span class="sg-colour__name">Dusty Rose</span><span class="sg-colour__hex">#BA807C</span><span>Decorative only</span></div>
+      <div class="sg-colour"><div class="sg-colour__chip" style="--chip:#A04A31"></div><span class="sg-colour__name">Terracotta</span><span class="sg-colour__hex">#A04A31</span><span>Low-stock notes</span></div>
+    </div>
+
+    <h3 class="h4 sg-sub">Promo &ndash; offers and sales only</h3>
+    <div class="sg-grid">
+      <div class="sg-colour"><div class="sg-colour__chip" style="--chip:#D9A441"></div><span class="sg-colour__name">Harvest Gold</span><span class="sg-colour__hex">#D9A441</span><span>Multi-buys and offers, always with Forest text.</span></div>
+      <div class="sg-colour"><div class="sg-colour__chip" style="--chip:#6E1A28"></div><span class="sg-colour__name">Deep Berry</span><span class="sg-colour__hex">#6E1A28</span><span>Clearance, with white text.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ Contrast ============ -->
+  <section class="sg-section" id="sg-contrast" aria-labelledby="sg-contrast-title">
+    <h2 id="sg-contrast-title">Contrast</h2>
+    <p>WCAG 2.2 AA needs 4.5:1 for normal text and 3:1 for large text (24px+, or 19px+ bold). Pairs marked &ldquo;Large only&rdquo; or &ldquo;Fail&rdquo; must not be used for body copy, prices or buttons.</p>
+    <div class="sg-table-wrap">
+      <table class="sg-table">
+        <caption class="visually-hidden">Contrast ratios for brand colour pairs</caption>
+        <thead><tr><th scope="col">Sample</th><th scope="col">Text on background</th><th scope="col">Ratio</th><th scope="col">AA result</th></tr></thead>
+        <tbody>
+          <tr><td><span class="sg-sample" style="color:#20372A;background:#F8F5EF">Aa</span></td><td>Midnight Pine on Soft White</td><td>11.76:1</td><td class="sg-pass">Pass</td></tr>
+          <tr><td><span class="sg-sample" style="color:#19412A;background:#F8F5EF">Aa</span></td><td>Forest on Soft White</td><td>10.54:1</td><td class="sg-pass">Pass</td></tr>
+          <tr><td><span class="sg-sample" style="color:#19412A;background:#EEE4D8">Aa</span></td><td>Forest on Warm Linen</td><td>9.13:1</td><td class="sg-pass">Pass</td></tr>
+          <tr><td><span class="sg-sample" style="color:#F8F5EF;background:#6E1A28">Aa</span></td><td>Soft White on Deep Berry</td><td>10.48:1</td><td class="sg-pass">Pass</td></tr>
+          <tr><td><span class="sg-sample" style="color:#19412A;background:#ECC0B1">Aa</span></td><td>Forest on Blush</td><td>6.96:1</td><td class="sg-pass">Pass</td></tr>
+          <tr><td><span class="sg-sample" style="color:#F8F5EF;background:#AB2430">Aa</span></td><td>Soft White on Birkacre Red</td><td>6.38:1</td><td class="sg-pass">Pass</td></tr>
+          <tr><td><span class="sg-sample" style="color:#AB2430;background:#F8F5EF">Aa</span></td><td>Red on Soft White</td><td>6.38:1</td><td class="sg-pass">Pass</td></tr>
+          <tr><td><span class="sg-sample" style="color:#AB2430;background:#EEE4D8">Aa</span></td><td>Red on Warm Linen</td><td>5.53:1</td><td class="sg-pass">Pass</td></tr>
+          <tr><td><span class="sg-sample" style="color:#A04A31;background:#F8F5EF">Aa</span></td><td>Terracotta on Soft White</td><td>5.48:1</td><td class="sg-pass">Pass</td></tr>
+          <tr><td><span class="sg-sample" style="color:#6A6643;background:#F8F5EF">Aa</span></td><td>Muted Olive on Soft White</td><td>5.37:1</td><td class="sg-pass">Pass</td></tr>
+          <tr><td><span class="sg-sample" style="color:#19412A;background:#D9A441">Aa</span></td><td>Forest on Harvest Gold</td><td>5.10:1</td><td class="sg-pass">Pass</td></tr>
+          <tr><td><span class="sg-sample" style="color:#19412A;background:#BEAA92">Aa</span></td><td>Forest on Sandy Taupe</td><td>5.11:1</td><td class="sg-pass">Pass</td></tr>
+          <tr><td><span class="sg-sample" style="color:#6A6643;background:#EEE4D8">Aa</span></td><td>Muted Olive on Warm Linen</td><td>4.65:1</td><td class="sg-pass">Pass</td></tr>
+          <tr><td><span class="sg-sample" style="color:#19412A;background:#8CA89C">Aa</span></td><td>Forest on Eucalyptus</td><td>4.48:1</td><td>Large only</td></tr>
+          <tr><td><span class="sg-sample" style="color:#19412A;background:#7C957D">Aa</span></td><td>Forest on Sage</td><td>3.52:1</td><td>Large only</td></tr>
+          <tr><td><span class="sg-sample" style="color:#7C957D;background:#F8F5EF">Aa</span></td><td>Sage on Soft White</td><td>2.99:1</td><td class="sg-fail">Fail</td></tr>
+          <tr><td><span class="sg-sample" style="color:#BA807C;background:#F8F5EF">Aa</span></td><td>Dusty Rose on Soft White</td><td>2.98:1</td><td class="sg-fail">Fail</td></tr>
+          <tr><td><span class="sg-sample" style="color:#8CA89C;background:#F8F5EF">Aa</span></td><td>Eucalyptus on Soft White</td><td>2.35:1</td><td class="sg-fail">Fail</td></tr>
+          <tr><td><span class="sg-sample" style="color:#BEAA92;background:#F8F5EF">Aa</span></td><td>Sandy Taupe on Soft White</td><td>2.06:1</td><td class="sg-fail">Fail</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ Typography ============ -->
+  <section class="sg-section" id="sg-type" aria-labelledby="sg-type-title">
+    <h2 id="sg-type-title">Typography</h2>
+    <p>Source Serif 4 for headings, Open Sans for body, interface and prices, and Caveat for short handwritten accents (six words max). Body text is 17px on phones and 18px on larger screens. Everything is in sentence case.</p>
+
+    <div class="sg-type-row"><span class="sg-type-row__meta">Heading 1 &middot; Source Serif 4 Semibold &middot; 36&ndash;56px</span><h3 class="h1">Ready for the garden</h3></div>
+    <div class="sg-type-row"><span class="sg-type-row__meta">Heading 2 &middot; 30&ndash;42px</span><h3 class="h2">Shop by department</h3></div>
+    <div class="sg-type-row"><span class="sg-type-row__meta">Heading 3 &middot; 24&ndash;30px</span><h3>Garden furniture</h3></div>
+    <div class="sg-type-row"><span class="sg-type-row__meta">Heading 4 &middot; Bold &middot; 21px</span><h3 class="h4">Dimensions and care</h3></div>
+    <div class="sg-type-row"><span class="sg-type-row__meta">Eyebrow &middot; Open Sans Semibold &middot; 15px</span><p class="eyebrow">New this season</p></div>
+    <div class="sg-type-row"><span class="sg-type-row__meta">Lead &middot; Open Sans &middot; 19&ndash;21px</span><p class="lead">[INTRO TEXT] A warm opening line for a section, kept to one or two sentences.</p></div>
+    <div class="sg-type-row"><span class="sg-type-row__meta">Body &middot; Open Sans &middot; 17&ndash;18px &middot; 1.6 line height</span><p>[BODY TEXT] Body copy is set large with generous line spacing so it is comfortable to read for everyone, on any screen. Lines are capped at around 68 characters. <a href="#sg-type">Links are underlined</a> so they never rely on colour alone.</p></div>
+    <div class="sg-type-row"><span class="sg-type-row__meta">Small &middot; 15px &middot; captions and meta only</span><p class="small muted">[CAPTION] Small text is Muted Olive and never used for long copy.</p></div>
+    <div class="sg-type-row"><span class="sg-type-row__meta">Price &middot; Open Sans ExtraBold</span><div class="price price--large"><span class="price__now">£00.00</span></div></div>
+    <div class="sg-type-row"><span class="sg-type-row__meta">Handwritten accent &middot; Caveat &middot; 26px</span><p class="hand">Made in Lancashire</p></div>
+  </section>
+
+  <!-- ============ Spacing ============ -->
+  <section class="sg-section" id="sg-space" aria-labelledby="sg-space-title">
+    <h2 id="sg-space-title">Spacing</h2>
+    <p>A 4px-based scale. Sections breathe with 64&ndash;128px between them, and every tap target is at least 48px high.</p>
+    <div class="stack" style="--stack-gap: var(--space-3)">
+      <div class="sg-space"><span class="sg-space__label">space-1 &middot; 4px</span><span class="sg-space__bar" style="--w: var(--space-1)"></span></div>
+      <div class="sg-space"><span class="sg-space__label">space-2 &middot; 8px</span><span class="sg-space__bar" style="--w: var(--space-2)"></span></div>
+      <div class="sg-space"><span class="sg-space__label">space-3 &middot; 12px</span><span class="sg-space__bar" style="--w: var(--space-3)"></span></div>
+      <div class="sg-space"><span class="sg-space__label">space-4 &middot; 16px</span><span class="sg-space__bar" style="--w: var(--space-4)"></span></div>
+      <div class="sg-space"><span class="sg-space__label">space-5 &middot; 24px</span><span class="sg-space__bar" style="--w: var(--space-5)"></span></div>
+      <div class="sg-space"><span class="sg-space__label">space-6 &middot; 32px</span><span class="sg-space__bar" style="--w: var(--space-6)"></span></div>
+      <div class="sg-space"><span class="sg-space__label">space-7 &middot; 48px</span><span class="sg-space__bar" style="--w: var(--space-7)"></span></div>
+      <div class="sg-space"><span class="sg-space__label">space-8 &middot; 64px</span><span class="sg-space__bar" style="--w: var(--space-8)"></span></div>
+      <div class="sg-space"><span class="sg-space__label">space-9 &middot; 96px</span><span class="sg-space__bar" style="--w: var(--space-9)"></span></div>
+      <div class="sg-space"><span class="sg-space__label">space-10 &middot; 128px</span><span class="sg-space__bar" style="--w: var(--space-10)"></span></div>
+    </div>
+  </section>
+
+  <!-- ============ Buttons ============ -->
+  <section class="sg-section" id="sg-buttons" aria-labelledby="sg-buttons-title">
+    <h2 id="sg-buttons-title">Buttons</h2>
+    <p>One red button per view &ndash; it is the main action (Add to basket, Checkout). Everything else uses Forest. Press Tab to see the focus ring.</p>
+    <div class="sg-demo surface-panel">
+      <div class="sg-row">
+        <button class="button button--primary" type="button">Add to basket</button>
+        <button class="button button--secondary" type="button">Click &amp; collect</button>
+        <button class="button button--quiet" type="button">Shop all furniture</button>
+        <a class="button button--link" href="#sg-buttons">View delivery options</a>
+        <button class="button button--secondary" type="button" disabled>Sold out</button>
+      </div>
+    </div>
+    <div class="sg-demo surface-pine">
+      <div class="sg-row">
+        <a class="button button--light" href="#sg-buttons">Book a table</a>
+        <a class="button button--link" href="#sg-buttons">See what&rsquo;s on</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Badges and offers ============ -->
+  <section class="sg-section" id="sg-badges" aria-labelledby="sg-badges-title">
+    <h2 id="sg-badges-title">Badges and offers</h2>
+    <p>Badges come from product tags or metafields. Harvest Gold and Deep Berry are used only here and on offer messaging.</p>
+    <div class="badge-row">
+      <span class="badge badge--offer">Offer</span>
+      <span class="badge badge--clearance">Clearance</span>
+      <span class="badge badge--new">New</span>
+      <span class="badge badge--staff-pick">Staff pick</span>
+      <span class="badge badge--low-stock">Low stock</span>
+    </div>
+    <div class="stack" style="margin-top: var(--space-5); max-width: 32rem">
+      <p class="offer-message">[MULTI-BUY MESSAGE] e.g. Buy 10 baubles, get 20% off hanging decorations</p>
+      <p class="offer-message offer-message--clearance">[CLEARANCE MESSAGE] e.g. Final reductions &ndash; while stocks last</p>
+    </div>
+
+    <h3 class="h4 sg-sub">In use on a product card</h3>
+    <div class="sg-grid">
+      <div class="sg-card">
+        <div class="sg-placeholder"><div class="badge-row"><span class="badge badge--offer">Offer</span></div>[PHOTO 4:5]</div>
+        <p class="sg-card__title">[PRODUCT NAME]</p>
+        <div class="price price--sale"><span class="visually-hidden">Now</span><span class="price__now">£00.00</span><span class="visually-hidden">Was</span><s class="price__was">£00.00</s></div>
+        <p class="sg-card__meta">[DELIVERY OR COLLECTION LINE]</p>
+      </div>
+      <div class="sg-card">
+        <div class="sg-placeholder"><div class="badge-row"><span class="badge badge--staff-pick">Staff pick</span></div>[PHOTO 4:5]</div>
+        <p class="sg-card__title">[PRODUCT NAME]</p>
+        <div class="price"><span class="price__now">£00.00</span></div>
+        <p class="sg-card__meta">[DELIVERY OR COLLECTION LINE]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Prices ============ -->
+  <section class="sg-section" id="sg-prices" aria-labelledby="sg-prices-title">
+    <h2 id="sg-prices-title">Prices</h2>
+    <p>Open Sans ExtraBold. Everyday prices are Forest; sale prices are Red with the old price struck through in Muted Olive. Screen readers hear &ldquo;Now&rdquo; and &ldquo;Was&rdquo;. All prices include VAT. Figures here are placeholders.</p>
+    <div class="stack">
+      <div class="price"><span class="price__now">£00.00</span></div>
+      <div class="price price--sale"><span class="visually-hidden">Now</span><span class="price__now">£00.00</span><span class="visually-hidden">Was</span><s class="price__was">£00.00</s></div>
+      <div class="price price--large"><span class="price__now">£000.00</span><span class="price__note">inc. VAT</span></div>
+    </div>
+  </section>
+
+  <!-- ============ Forms ============ -->
+  <section class="sg-section" id="sg-forms" aria-labelledby="sg-forms-title">
+    <h2 id="sg-forms-title">Forms</h2>
+    <p>Labels always sit above fields (never placeholder-only). Errors are written out in words, not shown by colour alone.</p>
+    <form class="sg-forms" onsubmit="return false">
+      <div class="field">
+        <label class="field__label" for="sg-email">Email address</label>
+        <input class="input" id="sg-email" type="email" autocomplete="email" placeholder="you@example.com">
+        <span class="field__hint">We&rsquo;ll send garden news and offers. No spam, promise.</span>
+      </div>
+      <div class="field">
+        <label class="field__label" for="sg-postcode">Postcode</label>
+        <input class="input" id="sg-postcode" type="text" aria-invalid="true" aria-describedby="sg-postcode-error" value="PR7">
+        <span class="field__error" id="sg-postcode-error">Please enter your full postcode, for example [POSTCODE].</span>
+      </div>
+      <div class="field">
+        <label class="field__label" for="sg-sort">Sort by</label>
+        <select class="select" id="sg-sort"><option>Featured</option><option>Price, low to high</option><option>Price, high to low</option><option>Newest</option></select>
+      </div>
+      <label class="check"><input type="checkbox" checked> In stock only</label>
+      <fieldset class="field" style="border:0;padding:0">
+        <legend class="field__label">Delivery method</legend>
+        <label class="check"><input type="radio" name="sg-delivery" checked> Click &amp; collect</label>
+        <label class="check"><input type="radio" name="sg-delivery"> Delivery</label>
+      </fieldset>
+      <div class="field">
+        <span class="field__label" id="sg-qty-label">Quantity</span>
+        <div class="quantity" role="group" aria-labelledby="sg-qty-label">
+          <button type="button" aria-label="Decrease quantity">&minus;</button>
+          <input type="number" value="1" min="1" aria-label="Quantity">
+          <button type="button" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <fieldset class="field" style="border:0;padding:0">
+        <legend class="field__label">Colour: [COLOUR NAME]</legend>
+        <div class="swatches">
+          <span class="swatch"><input type="radio" name="sg-colour" id="sg-c1" checked><label for="sg-c1" style="--swatch:#19412A"><span class="visually-hidden">[COLOUR 1]</span></label></span>
+          <span class="swatch"><input type="radio" name="sg-colour" id="sg-c2"><label for="sg-c2" style="--swatch:#BEAA92"><span class="visually-hidden">[COLOUR 2]</span></label></span>
+          <span class="swatch"><input type="radio" name="sg-colour" id="sg-c3"><label for="sg-c3" style="--swatch:#EEE4D8"><span class="visually-hidden">[COLOUR 3]</span></label></span>
+        </div>
+      </fieldset>
+    </form>
+  </section>
+
+  <!-- ============ Frames and surfaces ============ -->
+  <section class="sg-section" id="sg-frames" aria-labelledby="sg-frames-title">
+    <h2 id="sg-frames-title">Frames and surfaces</h2>
+    <p>The thin double rule is our signature detail &ndash; for story blocks, quotes and featured panels. No drop shadows, gradients or rounded &ldquo;bubbly&rdquo; corners.</p>
+    <div class="sg-grid" style="grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr))">
+      <div class="frame stack">
+        <p class="eyebrow">Our story</p>
+        <h3>Rooted in family since 1983</h3>
+        <p>[FAMILY STORY TEXT]</p>
+      </div>
+      <div class="frame frame--forest surface-panel stack">
+        <p class="hand">Staff pick</p>
+        <h3>[FEATURE TITLE]</h3>
+        <p>[SHORT DESCRIPTION]</p>
+      </div>
+      <div class="surface-pine" style="padding: var(--space-4)">
+        <div class="frame frame--light stack">
+          <p class="eyebrow">Visit us</p>
+          <h3>[OPENING HOURS BLOCK]</h3>
+          <p>Monday to Saturday 9:00am to 4:00pm<br>Sunday 9:30am to 4:00pm</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Seasonal ============ -->
+  <section class="sg-section" id="sg-season" aria-labelledby="sg-season-title">
+    <h2 id="sg-season-title">Seasonal mode</h2>
+    <p>Theme settings &rsaquo; Seasonal look switches the accents across the whole site. Product colours, buttons and prices do not change.</p>
+    <div class="sg-season">
+      <div data-season="everyday" class="stack">
+        <h3 class="h4">Everyday</h3>
+        <div class="surface-dark sg-season__bar">[ANNOUNCEMENT MESSAGE]</div>
+        <div class="frame stack"><p class="eyebrow">New this season</p><p class="hand">Made in Lancashire</p></div>
+      </div>
+      <div data-season="christmas" class="stack">
+        <h3 class="h4">Christmas</h3>
+        <div class="surface-dark sg-season__bar">[ANNOUNCEMENT MESSAGE]</div>
+        <div class="frame stack"><p class="eyebrow">New this season</p><p class="hand">Made in Lancashire</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Rules ============ -->
+  <section class="sg-section" aria-labelledby="sg-rules-title">
+    <h2 id="sg-rules-title">House rules</h2>
+    <ul class="sg-rules">
+      <li>Red is for actions and offers only. One red button per view.</li>
+      <li>Harvest Gold and Deep Berry appear only on offers and clearance.</li>
+      <li>Sage, Eucalyptus, Sandy Taupe, Blush and Dusty Rose are never used for text.</li>
+      <li>Handwritten Caveat accents: six words max, never essential information.</li>
+      <li>Sentence case everywhere: &ldquo;Shop all furniture&rdquo;, not &ldquo;Shop All Furniture&rdquo;.</li>
+      <li>Real photography of our own stock. No clip art, gradients, drop shadows or stock-looking AI images.</li>
+    </ul>
+  </section>
+</div>
+
+  </main>
+</body>
+</html>

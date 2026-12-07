@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Birkacre Website Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Open+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* VOICE: warm, family garden centre showing its new shop to the team – calm, clear, no hype.
+   IDEA: a printed contents card from the garden centre's own stationery: double-rule frames, handwritten note.
+   PICTURE: a miniature of the new home page, drawn in the brand colours, framed like a print.
+   COLOUR and TYPE: Birkacre brand – Soft White ground, Forest text, Linen panels, one red action; Source Serif 4 / Open Sans / Caveat.
+   LAYOUT: intro and miniature side by side, then grouped page cards, then what to try and what needs Shopify. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F8F5EF,#20372A);--ink:light-dark(#19412A,#F1ECE2);--muted:light-dark(#6A6643,#C9C1A8);
+  --panel:light-dark(#EEE4D8,#2A4535);--rule:light-dark(#BEAA92,#5E7462);--card:light-dark(#FFFFFF,#24402F);
+  --red:#AB2430;--onred:#FFFFFF;--forest:#19412A;--pine:#20372A;--sage:#7C957D;--linen:#EEE4D8;--soft:#F8F5EF;
+  --display:"Source Serif 4",Georgia,serif;--body:"Open Sans","Segoe UI",Arial,sans-serif;--hand:"Caveat","Segoe Script",cursive}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+a{color:var(--ink);text-underline-offset:.2em}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{display:grid;gap:clamp(24px,4vw,56px);align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.hand{font-family:var(--hand);font-size:1.7rem;line-height:1.1;margin:0 0 .4rem}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,1.5rem + 2.4vw,3.2rem);line-height:1.05;margin:0 0 1rem;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,1.3rem + 1vw,2rem);line-height:1.15;margin:0 0 1.25rem}
+h3{font-family:var(--display);font-weight:600;font-size:1.25rem;margin:0}
+p{margin:0;max-width:62ch}
+.lede{font-size:1.12rem;margin-bottom:1rem}
+.note{font-size:.95rem;color:var(--muted);margin-bottom:1.5rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:2px;font-weight:700;font-size:1rem;text-decoration:none;border:1.5px solid var(--ink)}
+.btn--red{background:var(--red);color:var(--onred);border-color:var(--red)}
+.btn--red:hover{background:color-mix(in srgb,var(--red) 85%,#000)}
+.btn--line:hover{background:var(--ink);color:var(--bg)}
+.mini{position:relative;border:1px solid var(--rule);padding:14px;background:var(--panel)}
+.mini::before{content:"";position:absolute;inset:6px;border:1px solid var(--rule);pointer-events:none}
+.mini svg{display:block;width:100%;height:auto}
+.groups{display:grid;gap:clamp(28px,4vw,44px)}
+.group-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.group-title p{color:var(--muted);font-size:.95rem}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));list-style:none;margin:0;padding:0}
+.card{position:relative;display:grid;gap:6px;align-content:start;padding:18px 20px;background:var(--card);border:1px solid var(--rule)}
+.card a{text-decoration:none}
+.card a::after{content:"";position:absolute;inset:0}
+.card:hover h3,.card a:focus-visible h3{text-decoration:underline;text-underline-offset:.2em}
+.card p{font-size:.95rem;color:var(--muted)}
+.card--star{background:var(--panel)}
+.card--star::before{content:"";position:absolute;inset:5px;border:1px solid var(--rule);pointer-events:none}
+.tag{justify-self:start;font-size:.8rem;font-weight:700;padding:1px 8px;background:var(--forest);color:var(--soft)}
+.two{display:grid;gap:clamp(24px,4vw,48px)}
+@media(min-width:860px){.two{grid-template-columns:1fr 1fr}}
+.panel{background:var(--panel)}
+ul.list{margin:0;padding-left:1.2rem;display:grid;gap:.5rem}
+footer{font-size:.9rem;color:var(--muted);border-top:1px solid var(--rule)}
+@media(prefers-reduced-motion:no-preference){.mini{animation:lift 1s cubic-bezier(.16,1,.3,1) both}@keyframes lift{from{transform:translateY(12px)}to{transform:none}}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <p class="hand">Rooted in family since 1983</p>
+      <h1>The new Birkacre website, ready to click through</h1>
+      <p class="lede">A working preview of every page on the new Birkacre Garden Centre shop: the menus, the basket drawer, product pages with colour choices and "Complete the set", the restaurant, events and Garden advice.</p>
+      <p class="note">Words in square brackets and plain photo boxes are placeholders for our own copy and photography. The example product's name and prices are made up to show how it works.</p>
+      <div class="btns">
+        <a class="btn btn--red" href="preview/home.html">Open the home page</a>
+        <a class="btn btn--line" href="preview/example-product.html">Try the example product</a>
+      </div>
+    </div>
+    <div class="mini" aria-hidden="true">
+      <svg viewBox="0 0 560 400" role="img">
+        <rect width="560" height="400" fill="#F8F5EF"/>
+        <rect width="560" height="18" fill="#19412A"/>
+        <rect x="200" y="7" width="160" height="4" rx="2" fill="#F8F5EF" opacity=".7"/>
+        <rect y="18" width="560" height="14" fill="#EEE4D8"/>
+        <text x="280" y="56" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="18" fill="#19412A">Birkacre</text>
+        <g fill="#19412A" opacity=".75"><rect x="120" y="68" width="48" height="4" rx="2"/><rect x="178" y="68" width="56" height="4" rx="2"/><rect x="244" y="68" width="44" height="4" rx="2"/><rect x="298" y="68" width="40" height="4" rx="2"/><rect x="348" y="68" width="52" height="4" rx="2"/><rect x="410" y="68" width="34" height="4" rx="2"/></g>
+        <rect y="80" width="560" height="150" fill="#7C957D"/>
+        <path d="M0 230 L0 190 Q90 150 180 180 T360 170 T560 160 L560 230 Z" fill="#19412A" opacity=".45"/>
+        <circle cx="470" cy="120" r="26" fill="#ECC0B1" opacity=".8"/>
+        <rect x="24" y="150" width="190" height="66" fill="#F8F5EF"/>
+        <rect x="28" y="154" width="182" height="58" fill="none" stroke="#BEAA92"/>
+        <rect x="38" y="164" width="120" height="8" rx="2" fill="#19412A"/>
+        <rect x="38" y="178" width="90" height="4" rx="2" fill="#6A6643"/>
+        <rect x="38" y="192" width="54" height="14" fill="#AB2430"/>
+        <rect x="98" y="192" width="54" height="14" fill="none" stroke="#19412A"/>
+        <g fill="#EEE4D8"><rect x="24" y="248" width="118" height="96"/><rect x="154" y="248" width="118" height="96"/><rect x="284" y="248" width="118" height="96"/><rect x="414" y="248" width="122" height="96"/></g>
+        <g fill="#19412A"><rect x="24" y="352" width="70" height="5" rx="2"/><rect x="154" y="352" width="84" height="5" rx="2"/><rect x="284" y="352" width="60" height="5" rx="2"/><rect x="414" y="352" width="76" height="5" rx="2"/></g>
+        <rect x="30" y="254" width="26" height="9" fill="#D9A441"/>
+        <rect y="372" width="560" height="28" fill="#20372A"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap groups">
+    <section>
+      <div class="group-title"><h2>Shop</h2><p>Browsing and buying</p></div>
+      <ul class="cards">
+        <li class="card"><a href="preview/home.html"><h3>Home page</h3></a><p>Hero, departments, seasonal edit, best sellers, Complete the look, visit strip, reviews.</p></li>
+        <li class="card"><a href="preview/collection.html"><h3>Collection</h3></a><p>Garden furniture listing with filters, sort and product cards.</p></li>
+        <li class="card"><a href="preview/product.html"><h3>Product page</h3></a><p>Gallery with zoom, options, delivery and click &amp; collect, finance message.</p></li>
+        <li class="card card--star"><span class="tag">Try this one</span><a href="preview/example-product.html"><h3>Example product</h3></a><p>Change colour and size, then build a set with chairs and cushions and add it all at once.</p></li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="group-title"><h2>Visit and enjoy</h2><p>Everything beyond the shop</p></div>
+      <ul class="cards">
+        <li class="card"><a href="preview/restaurant.html"><h3>Restaurant</h3></a><p>Menus, serving times and table booking.</p></li>
+        <li class="card"><a href="preview/whats-on.html"><h3>What's On</h3></a><p>Upcoming events with dates.</p></li>
+        <li class="card"><a href="preview/visit-us.html"><h3>Visit Us</h3></a><p>Opening hours, map, parking, dogs and a contact form.</p></li>
+        <li class="card"><a href="preview/about.html"><h3>About us</h3></a><p>The family story and a timeline since 1983.</p></li>
+        <li class="card"><a href="preview/gift-vouchers.html"><h3>Gift vouchers</h3></a><p>Choose an amount and email it to someone on a chosen date.</p></li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="group-title"><h2>Garden advice</h2><p>The blog</p></div>
+      <ul class="cards">
+        <li class="card"><a href="preview/blog.html"><h3>Garden advice</h3></a><p>Posts with topic filters.</p></li>
+        <li class="card"><a href="preview/article.html"><h3>A post</h3></a><p>Article layout with "What you'll need" products.</p></li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="group-title"><h2>Brand</h2><p>For the team</p></div>
+      <ul class="cards">
+        <li class="card"><a href="preview/style-guide.html"><h3>Style guide</h3></a><p>Colours, contrast, type, buttons, badges and forms.</p></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<section class="band panel">
+  <div class="wrap two">
+    <div>
+      <h2>Things to try</h2>
+      <ul class="list">
+        <li>Hover over the departments in the menu to open the mega menus.</li>
+        <li>Tap <strong>Basket</strong> to slide out the basket, or <strong>Search</strong> to see results as you type.</li>
+        <li>On the example product, switch between Graphite, Natural teak and Sage.</li>
+        <li>Use the <strong>Season</strong> switch, bottom right of each page, to see the Christmas look.</li>
+        <li>Narrow your browser window to see the phone layout and the slide-out menu.</li>
+        <li><strong>All pages</strong>, bottom right of each page, brings you back here.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What needs the real shop</h2>
+      <p style="margin-bottom:.75rem">This preview has no products behind it, so a few things only work properly once the theme runs on Shopify:</p>
+      <ul class="list">
+        <li>Adding to the basket shows a message instead of updating the basket.</li>
+        <li>Search shows sample results, and filters don't change the products.</li>
+        <li>Newsletter and contact forms don't send.</li>
+        <li>Live click &amp; collect availability and real prices come from Shopify.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">Birkacre Garden Centre, Chorley. Preview of the new website.</div>
+</footer>
+</body>
+</html>

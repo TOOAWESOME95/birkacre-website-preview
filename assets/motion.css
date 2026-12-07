@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Motion – calm, slow, premium. Everything here runs only for people who
+   haven't asked their device to reduce motion. Nothing on screen at page
+   load is ever hidden waiting for an animation.
+   ========================================================================== */
+
+:root {
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-quick: 220ms;
+  --motion-medium: 450ms;
+  --motion-slow: 900ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- Page-to-page cross-fade (supporting browsers) ---------- */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 280ms; animation-timing-function: var(--ease-soft); }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-group(site-header) { animation: none; }
+
+  /* ---------- Scroll reveals (classes added by motion.js) ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity var(--motion-slow) var(--ease-settle), transform var(--motion-slow) var(--ease-settle);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal.is-revealed { opacity: 1; transform: none; }
+
+  /* Images fade in as they arrive, instead of popping */
+  .img-fade { opacity: 0; transition: opacity 700ms var(--ease-soft); }
+  .img-fade.is-loaded { opacity: 1; }
+
+  /* ---------- Hero: photo settles, panel rises ---------- */
+  .hero__image, .hero__video-el { animation: hero-settle 2.2s var(--ease-settle) both; }
+  /* Rises without fading, so the headline is readable from the very first frame */
+  .hero__panel { animation: lift-in 1100ms var(--ease-settle) 150ms both; }
+  @keyframes hero-settle { from { transform: scale(1.06); } to { transform: scale(1); } }
+  @keyframes lift-in { from { transform: translateY(14px); } to { transform: none; } }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Slow photo zoom on hover ---------- */
+  @media (hover: hover) and (pointer: fine) {
+    .card__image, .department__media img, .visit-card__media img, .article-card__media img,
+    .mega__promo-media img, .event__media img, .image-text__media img, .story__media img {
+      transition: transform 1.2s var(--ease-settle), opacity 500ms var(--ease-soft);
+    }
+    .card:hover .card__image:not(.card__image--second),
+    .card--swap:hover .card__image--second,
+    .department__link:hover .department__media img,
+    .visit-card:hover .visit-card__media img,
+    .article-card:hover .article-card__media img,
+    .mega__promo-link:hover .mega__promo-media img { transform: scale(1.045); }
+
+    /* Arrows nudge forward */
+    .section-head__link .icon, .visit-card__link .icon, .menu-card__link .icon, .mega__shop-all .icon, .department__title .icon {
+      transition: transform var(--motion-quick) var(--ease-soft);
+    }
+    .section-head__link:hover .icon, .visit-card__link:hover .icon, .menu-card__link:hover .icon,
+    .mega__shop-all:hover .icon, .department__link:hover .department__title .icon { transform: translateX(4px); }
+  }
+
+  /* ---------- Main navigation: underline grows from the centre ---------- */
+  .mega__trigger, .mega__link {
+    border-bottom-color: transparent !important;
+    background-image: linear-gradient(var(--accent-mark), var(--accent-mark));
+    background-repeat: no-repeat;
+    background-position: 50% 100%;
+    background-size: 0 2px;
+    transition: background-size 350ms var(--ease-settle);
+  }
+  .mega__trigger:hover, .mega__link:hover, .mega__trigger[aria-expanded="true"],
+  .mega__trigger[data-active], .mega__link[aria-current="page"] { background-size: calc(100% - var(--space-4)) 2px; }
+
+  /* Mega menu panel and its columns ease in */
+  .mega__panel:not([hidden]) { animation: drop-in 320ms var(--ease-settle); }
+  .mega__panel:not([hidden]) .mega__column,
+  .mega__panel:not([hidden]) .mega__promo { animation: rise-in 500ms var(--ease-settle) both; }
+  .mega__panel:not([hidden]) .mega__column:nth-child(2) { animation-delay: 50ms; }
+  .mega__panel:not([hidden]) .mega__column:nth-child(3) { animation-delay: 100ms; }
+  .mega__panel:not([hidden]) .mega__column:nth-child(4) { animation-delay: 150ms; }
+  .mega__panel:not([hidden]) .mega__promo { animation-delay: 120ms; }
+  @keyframes drop-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Header tidies itself on scroll ---------- */
+  .utility-bar { max-height: 3rem; overflow: hidden; transition: max-height 400ms var(--ease-settle), opacity 300ms var(--ease-soft); }
+  .site-header.is-scrolled .utility-bar { max-height: 0; opacity: 0; visibility: hidden; transition: max-height 400ms var(--ease-settle), opacity 300ms var(--ease-soft), visibility 0s 400ms; }
+  .header { transition: padding 400ms var(--ease-settle); }
+  .logo__image, .logo__text { transition: transform 400ms var(--ease-settle); transform-origin: center; }
+  .site-header.is-scrolled .header__logo .logo__image,
+  .site-header.is-scrolled .header__logo .logo__text { transform: scale(0.88); }
+  @media (min-width: 1200px) { .site-header.is-scrolled .header { padding-top: var(--space-2); } }
+
+  /* ---------- Small touches ---------- */
+  .announcement__slide:not([hidden]) { animation: fade-in 600ms var(--ease-soft); }
+  .search-modal__results > * { animation: fade-in 300ms var(--ease-soft); }
+  .cart-count.is-bumped { animation: bump 500ms var(--ease-settle); }
+  .button { transition: background-color var(--motion-quick) var(--ease-soft), color var(--motion-quick) var(--ease-soft), border-color var(--motion-quick) var(--ease-soft), transform var(--motion-quick) var(--ease-soft); }
+  .button:active:not([disabled]) { transform: translateY(1px); }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+
+  /* Accordions open smoothly where supported */
+  :root { interpolate-size: allow-keywords; }
+  details::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition: block-size 400ms var(--ease-settle), content-visibility 400ms allow-discrete;
+  }
+  details[open]::details-content { block-size: auto; }
+}

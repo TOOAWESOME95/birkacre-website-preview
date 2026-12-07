@@ -1,0 +1,148 @@
+/* ==========================================================================
+   Birkacre design tokens
+   Source of truth for colour, type, spacing and shape.
+   Brand palette is fixed to the signed-off guidelines - do not add colours.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand palette (raw) ---- */
+  --c-red: #AB2430;            /* Birkacre Red - actions, the rose, offers ONLY */
+  --c-forest: #19412A;         /* Forest Green - text, headings, everyday prices */
+  --c-pine: #20372A;           /* Midnight Pine - dark sections, footer */
+  --c-soft-white: #F8F5EF;     /* Soft White - main background */
+  --c-linen: #EEE4D8;          /* Warm Linen - panels, cards */
+  --c-sage: #7C957D;           /* decorative only - fails AA for text */
+  --c-eucalyptus: #8CA89C;     /* decorative only - fails AA for text */
+  --c-taupe: #BEAA92;          /* decorative only - fails AA for text */
+  --c-olive: #6A6643;          /* passes AA on Soft White and Linen */
+  --c-blush: #ECC0B1;          /* decorative / light panel only */
+  --c-dusty-rose: #BA807C;     /* decorative only - fails AA for text */
+  --c-terracotta: #A04A31;     /* passes AA on Soft White */
+
+  /* ---- Promo palette: offers and sales ONLY ---- */
+  --c-harvest-gold: #D9A441;   /* multi-buys / offers, always with Forest text */
+  --c-deep-berry: #6E1A28;     /* clearance */
+
+  /* ---- Semantic colours ---- */
+  --color-bg: var(--c-soft-white);
+  --color-text: var(--c-forest);
+  --color-heading: var(--c-forest);
+  --color-text-muted: var(--c-olive);          /* 5.37:1 on Soft White */
+  --color-panel: var(--c-linen);
+  --color-border: var(--c-taupe);              /* hairlines, non-text */
+  --color-border-strong: var(--c-forest);      /* form fields, 3:1+ for UI */
+  --color-link: var(--c-forest);
+
+  --color-action: var(--c-red);
+  --color-action-hover: color-mix(in srgb, var(--c-red) 85%, #000);
+  --color-on-action: #FFFFFF;
+
+  --color-price: var(--c-forest);
+  --color-price-sale: var(--c-red);
+  --color-price-was: var(--c-olive);
+
+  --color-offer: var(--c-harvest-gold);
+  --color-on-offer: var(--c-forest);
+  --color-clearance: var(--c-deep-berry);
+  --color-on-clearance: #FFFFFF;
+  --color-stock-low: var(--c-terracotta);
+
+  --color-focus: var(--c-forest);
+  --color-focus-on-dark: var(--c-soft-white);
+
+  /* ---- Seasonal accents (switched by data-season) ---- */
+  --accent-surface: var(--c-forest);        /* announcement bar, dark bands */
+  --accent-on-surface: var(--c-soft-white);
+  --accent-rule: var(--c-taupe);            /* double-rule frames */
+  --accent-mark: var(--c-forest);           /* eyebrows, handwritten accents */
+
+  --color-footer: var(--c-pine);
+  --color-on-footer: var(--c-soft-white);
+
+  /* ---- Typography ---- */
+  --font-heading: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Open Sans", "Segoe UI", Arial, sans-serif;
+  --font-hand: "Caveat", "Segoe Script", cursive;
+
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;   /* prices */
+
+  /* Body: 17px on mobile, 18px from 750px. 1rem = 16px. */
+  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;   /* 15px - meta, captions; never for long copy */
+  --text-xsmall: 0.875rem;   /* 14px - badges only */
+  --text-large: 1.1875rem;   /* 19px - intro paragraphs */
+  --text-hand: 1.625rem;     /* Caveat runs small, so it is set large */
+
+  --text-h1: clamp(2.25rem, 1.75rem + 2.2vw, 3.5rem);    /* 36-56px */
+  --text-h2: clamp(1.875rem, 1.5rem + 1.6vw, 2.625rem);  /* 30-42px */
+  --text-h3: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);    /* 24-30px */
+  --text-h4: 1.3125rem;                                  /* 21px */
+  --text-eyebrow: 0.9375rem;
+
+  --leading-body: 1.6;
+  --leading-heading: 1.15;
+  --measure: 68ch;
+
+  /* ---- Spacing (4px base) ---- */
+  --space-1: 0.25rem;   /* 4 */
+  --space-2: 0.5rem;    /* 8 */
+  --space-3: 0.75rem;   /* 12 */
+  --space-4: 1rem;      /* 16 */
+  --space-5: 1.5rem;    /* 24 */
+  --space-6: 2rem;      /* 32 */
+  --space-7: 3rem;      /* 48 */
+  --space-8: 4rem;      /* 64 */
+  --space-9: 6rem;      /* 96 */
+  --space-10: 8rem;     /* 128 */
+
+  --section-gap: clamp(var(--space-8), 6vw, var(--space-10));
+  --gutter: var(--space-4);
+  --page-width: 90rem;        /* 1440px */
+  --narrow-width: 48rem;
+
+  /* ---- Shape ---- */
+  --radius: 2px;
+  --radius-pill: 999px;
+  --hairline: 1px;
+  --frame-gap: 6px;           /* space between the two rules of a frame */
+
+  /* ---- Interaction ---- */
+  --tap-target: 48px;
+  --focus-ring: 3px;
+  --duration: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- Image ratios ---- */
+  --ratio-card: 4 / 5;
+  --ratio-hero: 16 / 9;
+  --ratio-tile: 1 / 1;
+}
+
+@media (min-width: 750px) {
+  :root {
+    --text-body: 1.125rem;    /* 18px */
+    --text-large: 1.3125rem;  /* 21px */
+    --gutter: var(--space-6);
+  }
+}
+
+/* ---- Everyday accents (restated so a block can opt out of Christmas) ---- */
+[data-season="everyday"] {
+  --accent-surface: var(--c-forest);
+  --accent-rule: var(--c-taupe);
+  --accent-mark: var(--c-forest);
+}
+
+/* ---- Christmas: Midnight Pine surfaces, red rules and marks ---- */
+[data-season="christmas"] {
+  --accent-surface: var(--c-pine);
+  --accent-rule: var(--c-red);
+  --accent-mark: var(--c-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration: 0ms; }
+}
