@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Birkacre Website Preview</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/birkacre-icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/birkacre-icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Open+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
@@ -29,6 +31,9 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3
 .hero{display:grid;gap:clamp(24px,4vw,56px);align-items:center}
 @media(min-width:860px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
 .hand{font-family:var(--hand);font-size:1.7rem;line-height:1.1;margin:0 0 .4rem}
+.brand-logo{display:block;width:150px;height:auto;margin-bottom:1.25rem}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand-logo{content:url(assets/birkacre-logo-reversed-640.png)}}
+:root[data-theme=dark] .brand-logo{content:url(assets/birkacre-logo-reversed-640.png)}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,1.5rem + 2.4vw,3.2rem);line-height:1.05;margin:0 0 1rem;text-wrap:balance}
 h2{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,1.3rem + 1vw,2rem);line-height:1.15;margin:0 0 1.25rem}
 h3{font-family:var(--display);font-weight:600;font-size:1.25rem;margin:0}
@@ -67,6 +72,7 @@ footer{font-size:.9rem;color:var(--muted);border-top:1px solid var(--rule)}
 <header class="band">
   <div class="wrap hero">
     <div>
+      <img class="brand-logo" src="assets/birkacre-logo-320.png" srcset="assets/birkacre-logo-320.png 320w, assets/birkacre-logo-640.png 640w" sizes="150px" width="150" height="93" alt="Birkacre Garden Centre">
       <p class="hand">Rooted in family since 1983</p>
       <h1>The new Birkacre website, ready to click through</h1>
       <p class="lede">A working preview of every page on the new Birkacre Garden Centre shop: the menus, the basket drawer, product pages with colour choices and "Complete the set", the restaurant, events and Garden advice.</p>
@@ -82,7 +88,7 @@ footer{font-size:.9rem;color:var(--muted);border-top:1px solid var(--rule)}
         <rect width="560" height="18" fill="#19412A"/>
         <rect x="200" y="7" width="160" height="4" rx="2" fill="#F8F5EF" opacity=".7"/>
         <rect y="18" width="560" height="14" fill="#EEE4D8"/>
-        <text x="280" y="56" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="18" fill="#19412A">Birkacre</text>
+        <image href="assets/birkacre-logo-320.png" x="250" y="30" width="60" height="37"/>
         <g fill="#19412A" opacity=".75"><rect x="120" y="68" width="48" height="4" rx="2"/><rect x="178" y="68" width="56" height="4" rx="2"/><rect x="244" y="68" width="44" height="4" rx="2"/><rect x="298" y="68" width="40" height="4" rx="2"/><rect x="348" y="68" width="52" height="4" rx="2"/><rect x="410" y="68" width="34" height="4" rx="2"/></g>
         <rect y="80" width="560" height="150" fill="#7C957D"/>
         <path d="M0 230 L0 190 Q90 150 180 180 T360 170 T560 160 L560 230 Z" fill="#19412A" opacity=".45"/>

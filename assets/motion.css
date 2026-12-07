@@ -88,9 +88,8 @@
   .utility-bar { max-height: 3rem; overflow: hidden; transition: max-height 400ms var(--ease-settle), opacity 300ms var(--ease-soft); }
   .site-header.is-scrolled .utility-bar { max-height: 0; opacity: 0; visibility: hidden; transition: max-height 400ms var(--ease-settle), opacity 300ms var(--ease-soft), visibility 0s 400ms; }
   .header { transition: padding 400ms var(--ease-settle); }
-  .logo__image, .logo__text { transition: transform 400ms var(--ease-settle); transform-origin: center; }
-  .site-header.is-scrolled .header__logo .logo__image,
-  .site-header.is-scrolled .header__logo .logo__text { transform: scale(0.88); }
+  .logo__image { transition: transform 400ms var(--ease-settle); transform-origin: center; }
+  .site-header.is-scrolled .header__logo .logo__image { transform: scale(0.82); }
   @media (min-width: 1200px) { .site-header.is-scrolled .header { padding-top: var(--space-2); } }
 
   /* ---------- Small touches ---------- */

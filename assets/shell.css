@@ -92,8 +92,10 @@ html:has(dialog[open]) { overflow: hidden; }
 .header__nav { grid-area: nav; display: none; }
 
 .logo { display: inline-flex; align-items: center; text-decoration: none; color: var(--c-forest); }
-.logo__image { width: min(var(--logo-width, 170px), 42vw); height: auto; }
-.logo__text { font-family: var(--font-heading); font-size: 1.75rem; font-weight: var(--weight-bold); letter-spacing: -0.01em; }
+/* Logo artwork: 2000 x 1241 stacked lockup (rose above the Birkacre name) */
+.logo__image { display: block; width: min(var(--logo-width, 130px), 96px); height: auto; aspect-ratio: 2000 / 1241; }
+@media (min-width: 750px) { .logo__image { width: var(--logo-width, 130px); } }
+.header__logo { padding-block: var(--space-1); }
 
 .header__icon {
   position: relative;
@@ -443,7 +445,8 @@ dialog::backdrop { background: rgba(32, 55, 42, 0.55); }
   .footer__main { grid-template-columns: 1.4fr repeat(4, 1fr); }
   .footer__brand { grid-column: auto; }
 }
-.footer__logo { color: var(--c-soft-white); }
+.footer__logo { color: var(--c-soft-white); justify-self: start; }
+.footer__logo .logo__image { width: 150px; }
 .footer__brand-line { color: var(--c-soft-white); }
 .footer__phone { font-weight: var(--weight-bold); }
 .footer__heading { margin-bottom: var(--space-3); font-family: var(--font-body); font-size: 1rem; font-weight: var(--weight-bold); }
