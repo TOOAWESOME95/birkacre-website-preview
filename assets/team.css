@@ -1,0 +1,21 @@
+/* Meet the team. */
+.team__grid { display: grid; gap: var(--space-7) var(--space-5); }
+@media (min-width: 600px) { .team__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 990px) { .team__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); } }
+.team__empty { padding: calc(var(--frame-gap) + var(--space-6)); text-align: center; }
+
+.person { display: grid; align-content: start; }
+.person__media { display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: var(--space-4); background: var(--c-linen); }
+.person__media > img:not(.person__rose), .person__media > .placeholder-media { width: 100%; height: 100%; object-fit: cover; }
+.person__rose { width: 7.5rem; height: auto; }
+.person__name { font-size: var(--text-h3); }
+.person__role { color: var(--color-text-muted); }
+.person__bio { margin-top: var(--space-3); }
+.person__facts { margin: var(--space-4) 0 0; border-top: var(--hairline) solid var(--color-border); }
+.person__facts > div { padding-block: var(--space-3); border-bottom: var(--hairline) solid var(--color-border); }
+.person__facts dt { font-size: var(--text-small); color: var(--color-text-muted); }
+.person__facts dd { margin: 0; font-weight: var(--weight-semibold); }
+
+.team__help { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5); margin-top: var(--space-8); padding: var(--space-6) var(--space-5); }
+.team__help-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+.team__help-link { display: inline-flex; align-items: center; min-height: var(--tap-target); font-weight: var(--weight-bold); }
