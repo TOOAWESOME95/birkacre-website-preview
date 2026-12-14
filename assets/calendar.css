@@ -1,0 +1,89 @@
+/* Gardening calendar, in season this month, and growing calendar. */
+
+/* ---------- Month calendar ---------- */
+.months__calendar { display: block; scroll-margin-top: var(--space-4); }
+/* Until the script picks a month, hold the space instead of flashing January */
+.js .months__calendar:not(.is-ready) .month { visibility: hidden; }
+.js .months__calendar:not(.is-ready) .month ~ .month { display: none; }
+
+.months__nav ul {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  padding-block: var(--space-2); border-block: var(--hairline) solid var(--color-border);
+}
+@media (min-width: 750px) { .months__nav ul { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+.months__nav a {
+  position: relative; display: grid; place-items: center; min-height: var(--tap-target);
+  font-family: var(--font-heading); font-size: 1.125rem; font-weight: var(--weight-semibold);
+  color: var(--c-forest); text-decoration: none;
+}
+.months__nav a:hover { background: var(--c-linen); }
+.months__nav a[aria-current] { background: var(--c-forest); color: var(--c-soft-white); }
+/* A small line under today's month, whichever one is open */
+.months__nav a.is-today::after { content: ""; position: absolute; bottom: 0.4rem; width: 1.25rem; height: 2px; background: currentColor; }
+
+.month { padding-block: var(--space-6); }
+.month + .month { border-top: var(--hairline) solid var(--color-border); }
+.months__calendar.is-ready .month { border-top: 0; }
+.month__top { display: grid; gap: var(--space-5); }
+.month__media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--c-linen); }
+.month__media img { width: 100%; height: 100%; object-fit: cover; }
+.month__intro { display: grid; gap: var(--space-4); justify-items: start; align-content: center; }
+.month__title { font-size: clamp(2.75rem, 2rem + 3.5vw, 4.75rem); line-height: 1; }
+.month__title:focus-visible { outline-offset: 0.3rem; }
+.month__prefix { display: block; margin-bottom: var(--space-2); font-size: var(--text-h3); line-height: 1.2; }
+@media (min-width: 990px) { .month__top { grid-template-columns: 1fr 1fr; gap: var(--space-8); } }
+
+.month__lists { display: grid; gap: var(--space-6); margin-top: var(--space-7); }
+@media (min-width: 750px) { .month__lists { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-7); } }
+.month__list { padding-top: var(--space-4); border-top: 1px solid var(--c-forest); }
+.month__list h3, .month__products h3 { font-size: var(--text-h4); margin-bottom: var(--space-3); }
+.month__list .rte ul { list-style: none; padding: 0; }
+.month__list .rte li { padding-bottom: var(--space-3); border-bottom: var(--hairline) solid var(--color-border); }
+.month__list .rte li + li { margin-top: var(--space-3); }
+.month__list .rte li:last-child { border-bottom: 0; }
+.month__products { margin-top: var(--space-7); }
+
+.months__pager { display: flex; justify-content: space-between; gap: var(--space-4); border-top: var(--hairline) solid var(--color-border); padding-top: var(--space-3); }
+.months__pager a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-target); font-weight: var(--weight-bold); color: var(--c-forest); }
+.months__pager .icon { width: 1.25rem; height: 1.25rem; }
+.months__pager [data-month-prev] .icon { transform: rotate(180deg); }
+
+.months__empty { padding: calc(var(--frame-gap) + var(--space-6)); text-align: center; }
+.months__draft { margin-bottom: var(--space-5); padding: var(--space-3) var(--space-4); background: var(--c-blush); font-size: var(--text-small); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .months__calendar.is-ready .month { animation: month-in 450ms var(--ease); }
+  @keyframes month-in { from { transform: translateY(0.75rem); } }
+}
+
+/* ---------- Growing calendar ---------- */
+.growing__calendar { display: block; }
+.growing__tools { max-width: 22rem; margin-bottom: var(--space-5); }
+.growing__key { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
+.growing__key li { display: flex; align-items: center; gap: var(--space-2); }
+.growing__key .crop__mark { width: 2rem; }
+.growing__status { margin-block: var(--space-4) var(--space-3); font-size: var(--text-small); color: var(--color-text-muted); }
+.growing__list { border-top: 1px solid var(--c-forest); }
+.growing__note { margin-top: var(--space-5); }
+
+.crop { display: grid; gap: var(--space-3); padding-block: var(--space-4); border-bottom: var(--hairline) solid var(--color-border); }
+.crop__name h2 { font-size: 1.25rem; }
+.crop__name a { display: inline-flex; align-items: center; min-height: 1.75rem; color: inherit; text-decoration: none; }
+.crop__name a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.crop__year { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; margin: 0; padding: 0; list-style: none; }
+.crop__month { display: grid; align-content: start; gap: 2px; grid-template-rows: auto 1.75rem 1.75rem; padding-bottom: 2px; }
+.crop__month.is-chosen { outline: 2px solid var(--c-forest); outline-offset: 1px; }
+.crop__initial { font-size: var(--text-xsmall); line-height: 1.6; text-align: center; color: var(--color-text-muted); }
+.crop__initial span { display: none; }
+.crop__mark { display: grid; place-items: center; height: 1.75rem; font-size: var(--text-xsmall); font-weight: var(--weight-bold); color: var(--c-forest); }
+.crop__mark--sow { background: var(--c-taupe); }
+/* Planting keeps to its own line, so each bar runs straight across the months */
+.crop__initial { grid-row: 1; }
+.crop__month .crop__mark--sow { grid-row: 2; }
+.crop__month .crop__mark--plant { grid-row: 3; }
+.crop__mark--plant { background: var(--c-forest); color: var(--c-soft-white); }
+.crop__mark--harvest { background: var(--c-blush); }
+@media (min-width: 750px) {
+  .crop { grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-5); align-items: center; }
+  .crop__initial span { display: inline; }
+}
