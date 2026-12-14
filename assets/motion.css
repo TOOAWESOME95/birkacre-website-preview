@@ -90,7 +90,7 @@
   .header { transition: padding 400ms var(--ease-settle); }
   .logo__image { transition: transform 400ms var(--ease-settle); transform-origin: center; }
   .site-header.is-scrolled .header__logo .logo__image { transform: scale(0.82); }
-  @media (min-width: 1200px) { .site-header.is-scrolled .header { padding-top: var(--space-2); } }
+  @media (min-width: 1060px) { .site-header.is-scrolled .header { padding-top: var(--space-2); } }
 
   /* ---------- Small touches ---------- */
   .announcement__slide:not([hidden]) { animation: fade-in 600ms var(--ease-soft); }

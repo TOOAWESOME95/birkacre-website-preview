@@ -8,7 +8,7 @@
 
 /* Keep anchored content clear of the sticky header */
 html { scroll-padding-top: 8.5rem; }
-@media (min-width: 1200px) { html { scroll-padding-top: 11rem; } }
+@media (min-width: 1060px) { html { scroll-padding-top: 11rem; } }
 
 .placeholder-media {
   display: grid; place-items: center; width: 100%; height: 100%;
@@ -142,8 +142,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .cart-count { position: static; }
 }
 
-/* Full mega menu from 1200px; the slide-out menu is used below that. */
-@media (min-width: 1200px) {
+/* Full mega menu from 1060px; the slide-out menu is used below that. */
+@media (min-width: 1060px) {
   .header { padding-top: var(--space-4); padding-bottom: 0; row-gap: var(--space-3); }
   .header__menu-toggle { display: none; }
   .header__nav { display: block; }

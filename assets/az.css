@@ -1,0 +1,86 @@
+/* A-Z guides, plant pages and printable plant labels. */
+
+/* ---------- A-Z guide ---------- */
+.az__guide { display: block; }
+.az__tools { display: grid; gap: var(--space-4); margin-bottom: var(--space-5); }
+@media (min-width: 750px) { .az__tools { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); max-width: 48rem; } }
+.az__letters ul { display: flex; flex-wrap: wrap; gap: var(--space-1); padding-block: var(--space-3); border-block: var(--hairline) solid var(--color-border); }
+.az__letters a, .az__letters span {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  font-family: var(--font-heading); font-size: 1.25rem; font-weight: var(--weight-semibold);
+}
+/* All 26 letters on one line once there's room */
+@media (min-width: 990px) {
+  .az__letters ul { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 0; }
+  .az__letters a, .az__letters span { width: 100%; }
+}
+.az__letters a { color: var(--c-forest); text-decoration: none; }
+.az__letters a[href]:hover { background: var(--c-forest); color: var(--c-soft-white); }
+.az__letters span, .az__letters a.is-empty { color: var(--c-taupe); font-weight: var(--weight-regular); }
+.az__status { margin-top: var(--space-4); font-size: var(--text-small); color: var(--color-text-muted); }
+.az__group { display: grid; gap: var(--space-4); padding-block: var(--space-6); border-bottom: var(--hairline) solid var(--color-border); }
+.az__group:last-of-type { border-bottom: 0; }
+@media (min-width: 750px) { .az__group { grid-template-columns: 6rem minmax(0, 1fr); } }
+.az__letter { font-size: clamp(2.5rem, 2rem + 2vw, 4rem); line-height: 0.9; }
+.az__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+@media (min-width: 600px) { .az__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 990px) { .az__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); } }
+.az__empty { padding: calc(var(--frame-gap) + var(--space-6)); text-align: center; }
+
+.az-card { position: relative; display: grid; gap: var(--space-1); align-content: start; }
+.az-card__media { display: block; aspect-ratio: 1; overflow: hidden; margin-bottom: var(--space-2); background: var(--c-linen); }
+.az-card__media img { width: 100%; height: 100%; object-fit: cover; }
+.az-card__name { font-size: 1.1875rem; }
+.az-card:hover .card__link { text-decoration: underline; text-underline-offset: 0.2em; }
+.az-card__latin, .plant__latin { font-family: var(--font-heading); font-style: italic; color: var(--color-text-muted); }
+.az-card__latin { font-size: 1rem; line-height: 1.3; }
+.az-card__position { font-size: var(--text-small); }
+
+/* ---------- Plant page ---------- */
+.plant__grid { display: grid; gap: var(--space-6); }
+@media (min-width: 990px) { .plant__grid { grid-template-columns: 1fr 1fr; gap: var(--space-8); align-items: center; } }
+.plant__media { aspect-ratio: 4 / 5; max-height: 42rem; width: 100%; overflow: hidden; background: var(--c-linen); }
+.plant__media img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 989px) { .plant__media { aspect-ratio: 4 / 3; } }
+.plant__info { display: grid; gap: var(--space-4); }
+.plant__latin { font-size: 1.375rem; margin-top: calc(var(--space-3) * -1); }
+.plant__facts { margin: 0; border-top: var(--hairline) solid var(--color-border); }
+.plant__facts > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--space-4); padding-block: var(--space-3); border-bottom: var(--hairline) solid var(--color-border); }
+.plant__facts dt { font-weight: var(--weight-bold); }
+.plant__facts dd { margin: 0; }
+.plant__caution { padding: var(--space-3) var(--space-4); border: 1px solid var(--c-terracotta); font-size: var(--text-small); }
+.plant__caution strong { color: var(--c-terracotta); }
+.plant__more { display: grid; gap: var(--space-6); margin-top: var(--space-7); }
+@media (min-width: 990px) { .plant__more { grid-template-columns: 1fr 1fr; gap: var(--space-8); align-items: start; } }
+.plant__more h2 { margin-bottom: var(--space-3); }
+.plant__tip { padding: calc(var(--frame-gap) + var(--space-5)); }
+.plant__help { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-7); padding: var(--space-5); }
+.plant-products { padding-top: 0; }
+
+/* ---------- Printable labels ---------- */
+.labels__tools { display: grid; gap: var(--space-4); max-width: 34rem; margin-bottom: var(--space-6); }
+.labels__sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--space-4); }
+.label {
+  display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; gap: var(--space-3); align-items: center;
+  padding: var(--space-4); border: 1px solid var(--c-taupe); background: #FFFFFF; color: var(--c-forest);
+}
+.label__text { display: grid; gap: 2px; justify-items: start; }
+.label__logo { width: 4.5rem; height: auto; margin-bottom: var(--space-2); }
+.label__name { font-family: var(--font-heading); font-size: 1.25rem; font-weight: var(--weight-semibold); line-height: 1.15; }
+.label__latin { font-family: var(--font-heading); font-style: italic; font-size: 0.9375rem; line-height: 1.25; }
+.label__hint { margin-top: var(--space-2); font-size: var(--text-xsmall); line-height: 1.3; }
+.label__qr { width: 7.5rem; aspect-ratio: 1; }
+.label__qr img, .label__qr canvas { width: 100%; height: auto; }
+
+@media print {
+  @page { size: A4; margin: 10mm; }
+  body:has(.labels__sheet) > :not(main) { display: none !important; }
+  body:has(.labels__sheet) { background: #FFFFFF; }
+  .labels, .labels .container { padding: 0; max-width: none; }
+  .labels__tools, .labels .pagination { display: none; }
+  /* 10 labels to a page: two across, 90 x 52mm each */
+  .labels__sheet { grid-template-columns: 90mm 90mm; gap: 3mm 6mm; }
+  .label { height: 52mm; padding: 4mm; grid-template-columns: minmax(0, 1fr) 34mm; break-inside: avoid; }
+  .label__qr { width: 34mm; }
+  .label__logo { width: 20mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

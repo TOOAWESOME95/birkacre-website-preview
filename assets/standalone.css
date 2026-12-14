@@ -1,0 +1,42 @@
+/* Pages without the shop header and footer: gift card and "opening soon". */
+.standalone { min-height: 100vh; display: grid; }
+.standalone__main {
+  display: grid; gap: var(--space-6); justify-items: center; align-content: center;
+  width: 100%; max-width: 40rem; margin-inline: auto;
+  padding: var(--space-7) var(--gutter); text-align: center;
+}
+.standalone__logo .logo__image { width: var(--logo-width, 160px); }
+.standalone__foot { margin-inline: auto; }
+.standalone p { margin-inline: auto; }
+
+/* Gift voucher */
+.voucher { display: grid; gap: var(--space-4); justify-items: center; width: 100%; padding: calc(var(--frame-gap) + var(--space-6)) calc(var(--frame-gap) + var(--space-4)); background: var(--color-panel); }
+.voucher__amount { font-weight: var(--weight-extrabold); font-size: clamp(3rem, 2rem + 5vw, 4.5rem); line-height: 1; font-variant-numeric: lining-nums; }
+.voucher__balance { font-weight: var(--weight-semibold); }
+.voucher__message { margin: 0; font-family: var(--font-heading); font-size: 1.25rem; line-height: 1.45; overflow-wrap: anywhere; }
+.voucher__label { font-size: var(--text-small); font-weight: var(--weight-semibold); }
+.voucher__code {
+  padding: var(--space-3) var(--space-4); background: #FFFFFF; border: 1px dashed var(--c-forest);
+  font-size: clamp(1.125rem, 0.9rem + 1.4vw, 1.5rem); font-weight: var(--weight-bold); letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere; user-select: all;
+}
+.voucher__qr { padding: var(--space-3); background: #FFFFFF; }
+.voucher__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+.voucher__inactive { font-weight: var(--weight-semibold); color: var(--c-terracotta); }
+
+/* Opening soon */
+.opening { display: grid; gap: var(--space-6); justify-items: center; width: 100%; }
+.opening__panel { display: grid; gap: var(--space-4); justify-items: center; width: 100%; padding: calc(var(--frame-gap) + var(--space-6)) calc(var(--frame-gap) + var(--space-4)); }
+.opening__panel .newsletter-form { width: 100%; max-width: 28rem; text-align: left; }
+.opening__details { display: grid; gap: var(--space-2); }
+.opening__form { width: 100%; max-width: 24rem; }
+.opening__form summary { display: inline-flex; align-items: center; min-height: var(--tap-target); font-size: var(--text-small); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; list-style: none; }
+.opening__form summary::-webkit-details-marker { display: none; }
+.opening__form .field { text-align: left; padding-top: var(--space-2); }
+.standalone .newsletter-form__row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.standalone .newsletter-form__row .input { flex: 1 1 12rem; width: auto; border-color: var(--c-forest); }
+
+@media print {
+  .voucher__actions, .voucher__wallet, .standalone__foot { display: none; }
+  .voucher { background: none; }
+}
