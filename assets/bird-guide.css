@@ -1,0 +1,47 @@
+/* What birds like what? */
+.birds__guide { display: grid; gap: var(--space-6); }
+.birds__choose { min-width: 0; margin: 0; padding: 0; border: 0; }
+.birds__choose legend { padding: 0; margin-bottom: var(--space-5); font-family: var(--font-heading); font-weight: var(--weight-semibold); }
+.birds__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+@media (min-width: 600px) { .birds__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .birds__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 990px) {
+  .birds__guide { grid-template-columns: minmax(0, 1fr) 24rem; gap: var(--space-7); align-items: start; }
+  .birds__result { position: sticky; top: 10rem; max-height: calc(100vh - 11rem); overflow-y: auto; }
+}
+.birds__empty { padding: calc(var(--frame-gap) + var(--space-6)); text-align: center; }
+.birds__draft { margin-bottom: var(--space-5); padding: var(--space-3) var(--space-4); background: var(--c-blush); font-size: var(--text-small); }
+
+.bird__label { position: relative; display: block; cursor: pointer; }
+.bird__input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: pointer; z-index: 1; }
+.bird__media { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--c-linen); }
+.bird__media img, .bird__media .placeholder-media { width: 100%; height: 100%; object-fit: cover; }
+.bird__tick {
+  position: absolute; top: var(--space-2); right: var(--space-2); width: 2rem; height: 2rem;
+  border: 1px solid var(--c-forest); border-radius: 50%; background: var(--c-soft-white);
+}
+.bird__input:checked + .bird__media { outline: 3px solid var(--c-forest); outline-offset: -3px; }
+.bird__input:checked + .bird__media .bird__tick { background: var(--c-forest); }
+.bird__input:checked + .bird__media .bird__tick::after {
+  content: ""; position: absolute; left: 0.65rem; top: 0.35rem; width: 0.5rem; height: 0.9rem;
+  border: solid var(--c-soft-white); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.bird__input:focus-visible + .bird__media { outline: var(--focus-ring) solid var(--color-focus); outline-offset: 3px; }
+.bird__name { display: block; margin-top: var(--space-2); font-family: var(--font-heading); font-size: 1.1875rem; font-weight: var(--weight-semibold); }
+.bird__foods { font-size: var(--text-small); color: var(--color-text-muted); }
+
+.birds__result { padding: var(--space-5); }
+.birds__result > h2 { margin-bottom: var(--space-3); }
+.bird-food { padding-block: var(--space-4); border-top: var(--hairline) solid var(--color-border); }
+.bird-food__name { font-size: var(--text-h4); }
+.bird-food__for { font-weight: var(--weight-semibold); }
+.bird-food__season { margin-top: var(--space-1); }
+.bird-food__link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: var(--weight-bold); }
+.birds__later, .birds__plants { padding-top: var(--space-5); border-top: 1px solid var(--c-forest); }
+.birds__later > p { margin-block: var(--space-2) var(--space-4); }
+.birds__plants ul { margin-top: var(--space-2); padding-left: 1.2em; }
+/* Phones: a button that follows along, straight to the list */
+.birds__jump { position: sticky; bottom: var(--space-4); z-index: 2; background: var(--c-soft-white); grid-row: 2; }
+@media (min-width: 990px) { .birds__jump { display: none; } }
+.birds__safe { margin-top: var(--space-8); padding: calc(var(--frame-gap) + var(--space-5)); }
+.birds__safe h2 { margin-bottom: var(--space-4); }
